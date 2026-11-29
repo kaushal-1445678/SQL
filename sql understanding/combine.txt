@@ -1,0 +1,7016 @@
+Questions in my mind:-
+1:-how joins question are represented by interviewer to us.
+
+2:-suppose we have a question as “Q4. Count employees in each department.”,
+And it answer is “SELECT
+d.department_name,
+COUNT(e.emp_id) AS Total_Employees
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id=e.department_id
+GROUP BY d.department_name;
+”
+So in that we write COUNT(e.emp_id) because one employee is not in any department so it gives null if we use COUNT(*) that’s why to get not null values we write COUNT(e.emp_id), so in this case we already knew that one employee is not any department that why to avoid null we are using this but in general we have a knowledge of this or not by the interviewer
+Means how can i know when to COUNT(*) and COUNT(e.emp_id).
+
+Day 1:
+ What is SQL?
+SQL means Structured Query Language.
+It is the language used to talk to a database.
+Think of a database like a big Excel sheet, but much more powerful.
+You use SQL to:
+see data
+add data
+change data
+delete data
+find answers from data
+
+1) Basic Database Words
+Database
+A database is a place where data is stored.
+Example:
+employee database
+customer database
+sales database
+Table
+A table is like a sheet inside a database.
+Example: employees
+id
+name
+salary
+department
+1
+Ravi
+50000
+IT
+2
+Neha
+60000
+HR
+
+Row
+A row is one complete record.
+Example:
+1, Ravi, 50000, IT
+Column
+A column is one type of data.
+Example:
+id
+name
+salary
+department
+
+2) What is DBMS and RDBMS?
+DBMS
+A DBMS is software that helps store and manage data.
+RDBMS
+An RDBMS stores data in tables and shows relationships between tables.
+Examples of RDBMS:
+MySQL
+PostgreSQL
+SQL Server
+Oracle
+For interviews, remember this simple line:
+SQL is used in RDBMS to work with tables and data.
+
+3) SQL Command Types
+SQL commands are usually divided into groups:
+DDL — Data Definition Language
+Used to create or change table structure.
+Commands:
+CREATE
+ALTER
+DROP
+TRUNCATE
+DML — Data Manipulation Language
+Used to change data inside table.
+Commands:
+INSERT
+UPDATE
+DELETE
+DQL — Data Query Language
+Used to get data.
+Command:
+SELECT
+You do not need to master everything today.
+For Day 1, just understand that SQL is used to fetch and manage data.
+
+4) Your First SQL Query
+Suppose we have a table called employees.
+SELECT * FROM employees;
+Meaning:
+SELECT = choose data
+* = all columns
+FROM employees = from the employees table
+This query means:
+Show me everything from the employees table.
+
+5) Example Table
+Let us use this table for examples:
+id
+name
+salary
+department
+1
+Ravi
+50000
+IT
+2
+Neha
+60000
+HR
+3
+Aman
+45000
+IT
+4
+Pooja
+70000
+Sales
+
+
+6) Basic SELECT Examples
+Show only names
+SELECT name
+FROM employees;
+Show name and salary
+SELECT name, salary
+FROM employees;
+Show all columns
+SELECT *
+FROM employees;
+
+7) Simple Interview-Level Concept
+If someone asks:
+What does SQL do?
+You can say:
+SQL is a language used to store, fetch, update, and delete data from databases.
+
+8) Very Easy Day 1 Practice Questions
+Try these by yourself first.
+Practice 1
+What will this query do?
+SELECT * FROM employees;
+Answer:
+It shows all columns and all rows from the employees table.
+
+Practice 2
+What will this query show?
+SELECT name FROM employees;
+Answer:
+It shows only the name column from the employees table.
+
+Practice 3
+What will this query show?
+SELECT name, salary FROM employees;
+Answer:
+It shows only the name and salary columns.
+
+Practice 4
+What is a row?
+Answer:
+A row is one complete record in a table.
+Example:
+1, Ravi, 50000, IT
+
+Practice 5
+What is a column?
+Answer:
+A column is one type of information in a table.
+Example:
+salary is a column.
+
+9) Interview Questions with Simple Answers
+Q1. What is SQL?
+Answer:
+SQL is a language used to work with data in databases.
+
+Q2. What is a database?
+Answer:
+A database is a place where data is stored in an organized way.
+
+Q3. What is a table in SQL?
+Answer:
+A table stores data in rows and columns.
+
+Q4. What is a row?
+Answer:
+A row is one full record in a table.
+
+Q5. What is a column?
+Answer:
+A column is one field or one type of data, like name or salary.
+
+Q6. What does SELECT do?
+Answer:
+SELECT is used to fetch data from a table.
+
+Q7. What does * mean in SQL?
+Answer:
+It means all columns.
+
+Q8. What is the use of FROM?
+Answer:
+FROM tells SQL from which table to take data.
+
+10) Small Theory You Should Remember
+Use this in simple words:
+Database = storage place for data
+Table = data in rows and columns
+Row = one record
+Column = one field
+SQL = language to work with database
+
+ One-Line Interview Answer Set
+If interviewer asks very basic questions, you can answer like this:
+SQL is used to interact with databases. It helps us fetch, insert, update, and delete data. Data in SQL is stored in tables, and tables have rows and columns.
+
+Day 2:
+ SELECT, FROM, WHERE
+
+What is a Query?
+A query is simply a request to the database.
+Example:
+"Show me all employees."
+That request is written in SQL.
+
+Sample Table
+Suppose we have this table:
+employees
+id
+name
+age
+department
+salary
+1
+Rahul
+25
+IT
+50000
+2
+Amit
+30
+HR
+45000
+3
+Neha
+28
+IT
+70000
+4
+Priya
+26
+Sales
+40000
+5
+Vikas
+35
+Finance
+90000
+
+We'll use this table throughout Day 2.
+
+SELECT
+SELECT tells SQL:
+"What data do you want?"
+Example
+SELECT name
+FROM employees;
+Only the name column is displayed.
+
+Selecting Multiple Columns
+SELECT name, salary
+FROM employees;
+Output
+name
+salary
+Rahul
+50000
+Amit
+45000
+Neha
+70000
+Priya
+40000
+Vikas
+90000
+
+
+Selecting All Columns
+Use *
+SELECT *
+FROM employees;
+Meaning:
+Give me every column.
+Output
+id
+name
+age
+department
+salary
+
+Everything is returned.
+
+FROM
+FROM tells SQL:
+"Which table should I read?"
+Example
+SELECT *
+FROM employees;
+SQL reads the employees table.
+Without FROM, SQL doesn't know where to get the data.
+
+WHERE
+This is one of the most important keywords in SQL.
+WHERE filters rows.
+Think of it like a filter in Excel.
+Example:
+Show employees earning more than ₹50,000.
+SELECT *
+FROM employees
+WHERE salary > 50000;
+Output
+id
+name
+salary
+3
+Neha
+70000
+5
+Vikas
+90000
+
+
+Comparison Operators
+These are used inside WHERE.
+Equal (=)
+SELECT *
+FROM employees
+WHERE department = 'IT';
+Output
+Rahul
+Neha
+
+Greater Than (>)
+SELECT *
+FROM employees
+WHERE salary > 60000;
+Output
+Neha
+Vikas
+
+Less Than (<)
+SELECT *
+FROM employees
+WHERE salary < 50000;
+Output
+Amit
+Priya
+
+Greater Than or Equal (>=)
+SELECT *
+FROM employees
+WHERE salary >= 70000;
+Output
+Neha
+Vikas
+
+Less Than or Equal (<=)
+SELECT *
+FROM employees
+WHERE salary <= 45000;
+Output
+Amit
+Priya
+
+Not Equal
+SQLite supports:
+!=
+or
+<>
+Example
+SELECT *
+FROM employees
+WHERE department != 'IT';
+Output
+Amit
+Priya
+Vikas
+
+How SQL Executes This Query
+Example
+SELECT name, salary
+FROM employees
+WHERE salary > 50000;
+Execution order:
+Step 1
+Read employees table
+
+↓
+
+Step 2
+Apply WHERE filter
+
+↓
+
+Step 3
+Pick required columns
+
+↓
+
+Step 4
+Display result
+Notice that although SELECT is written first, SQL logically processes FROM first, then WHERE, and finally SELECT.
+
+Create the Practice Table in SQLite
+Run these commands in SQLite.
+CREATE TABLE employees (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    age INTEGER,
+    department TEXT,
+    salary INTEGER
+);
+Insert data
+INSERT INTO employees VALUES
+(1,'Rahul',25,'IT',50000),
+(2,'Amit',30,'HR',45000),
+(3,'Neha',28,'IT',70000),
+(4,'Priya',26,'Sales',40000),
+(5,'Vikas',35,'Finance',90000);
+Check data
+SELECT * FROM employees;
+
+Practice Questions
+Try these yourself before looking at the answers.
+Q1
+Display all employees.
+
+SELECT *
+FROM employees;
+
+Q2
+Display only names.
+
+SELECT name
+FROM employees;
+
+Q3
+Display names and salaries.
+
+SELECT name, salary
+FROM employees;
+
+Q4
+Show employees earning more than ₹60,000.
+
+SELECT *
+FROM employees
+WHERE salary > 60000;
+
+Q5
+Show employees from the IT department.
+
+SELECT *
+FROM employees
+WHERE department = 'IT';
+
+Q6
+Show employees aged less than 30.
+
+SELECT *
+FROM employees
+WHERE age < 30;
+
+Q7
+Show employees earning ₹45,000 or less.
+SELECT *
+FROM employees
+WHERE salary <= 45000;
+
+Q8
+Display only department names.
+SELECT department
+FROM employees;
+
+Q9
+Display employees who are not in HR.
+SELECT *
+FROM employees
+WHERE department != 'HR';
+
+Q10
+Display employee names with salary greater than ₹50,000.
+SELECT name, salary
+FROM employees
+WHERE salary > 50000;
+
+
+Interview Questions
+1. What does SELECT do?
+Answer:
+SELECT is used to retrieve data from one or more columns in a table.
+
+2. What does FROM do?
+Answer:
+FROM specifies the table from which the data should be retrieved.
+
+3. What is WHERE used for?
+Answer:
+WHERE filters rows based on a specified condition before returning the result.
+
+4. What is the difference between SELECT * and SELECT name?
+Answer:
+SELECT * returns all columns.
+SELECT name returns only the name column.
+
+5. Which operator checks equality?
+Answer:
+=
+Example:
+WHERE department = 'IT'
+
+6. Which operators compare numbers?
+Answer:
+>
+<
+>=
+<=
+=
+!= or <>
+
+7. Does WHERE filter columns or rows?
+Answer:
+It filters rows, not columns.
+
+8. Can WHERE be used without SELECT?
+Answer:
+No. WHERE is part of a query and is typically used with SELECT, UPDATE, or DELETE.
+
+
+Day 3
+ DISTINCT, ORDER BY, LIMIT
+
+Sample Table
+Suppose your employees table contains:
+id
+name
+age
+department
+salary
+1
+Rahul
+25
+IT
+50000
+2
+Amit
+30
+HR
+45000
+3
+Neha
+28
+IT
+70000
+4
+Priya
+26
+Sales
+40000
+5
+Vikas
+35
+Finance
+90000
+6
+Rohit
+29
+HR
+55000
+
+Notice that IT appears twice and HR appears twice.
+
+1. DISTINCT
+What is DISTINCT?
+DISTINCT removes duplicate values from the result.
+Imagine you ask:
+"What departments are there in the company?"
+You don't want:
+IT
+HR
+IT
+Sales
+Finance
+HR
+You only want unique department names.
+
+Syntax
+SELECT DISTINCT column_name
+FROM table_name;
+
+Example 1
+SELECT DISTINCT department
+FROM employees;
+Output
+department
+IT
+HR
+Sales
+Finance
+
+Notice:
+IT appears only once
+HR appears only once
+
+Without DISTINCT
+SELECT department
+FROM employees;
+Output
+IT
+HR
+IT
+Sales
+Finance
+HR
+Duplicates are shown.
+
+DISTINCT on Multiple Columns
+SELECT DISTINCT department, salary
+FROM employees;
+Now SQL removes duplicate department + salary combinations.
+It does not remove duplicates from each column separately.
+
+Real-Life Example
+Imagine a school database.
+Students
+Rahul
+Rahul
+Rahul
+Amit
+Amit
+Neha
+If you want unique names:
+SELECT DISTINCT name
+FROM students;
+Result
+Rahul
+Amit
+Neha
+
+2. ORDER BY
+Suppose HR asks:
+Show employees from highest salary to lowest salary.
+Without ORDER BY, SQL may return rows in any order.
+
+Syntax
+SELECT *
+FROM employees
+ORDER BY column_name;
+
+ASC (Ascending)
+Ascending means:
+Small → Large
+A → Z
+1 → 100
+Example
+SELECT *
+FROM employees
+ORDER BY salary ASC;
+Output
+Salary
+40000
+45000
+50000
+55000
+70000
+90000
+
+ASC is the default.
+So this is also correct:
+SELECT *
+FROM employees
+ORDER BY salary;
+
+DESC (Descending)
+Descending means:
+Large → Small
+Z → A
+100 → 1
+Example
+SELECT *
+FROM employees
+ORDER BY salary DESC;
+Output
+Salary
+90000
+70000
+55000
+50000
+45000
+40000
+
+
+Order by Name
+SELECT *
+FROM employees
+ORDER BY name ASC;
+Output
+Amit
+Neha
+Priya
+Rahul
+Rohit
+Vikas
+
+Order by Age
+SELECT *
+FROM employees
+ORDER BY age DESC;
+Oldest employee comes first.
+
+Sorting by Multiple Columns
+Suppose two employees have the same department.
+First sort by department.
+Then within each department sort by salary.
+SELECT *
+FROM employees
+ORDER BY department ASC,
+         salary DESC;
+SQL works like this:
+Finance
+   Highest salary first
+
+HR
+   Highest salary first
+
+IT
+   Highest salary first
+
+Sales
+
+LIMIT
+Sometimes you don't need all rows.
+You only need:
+Top 5
+Top 10
+First 100
+SQLite uses LIMIT.
+
+Syntax
+SELECT *
+FROM employees
+LIMIT 3;
+Output
+First 3 rows.
+
+Highest Salary Employee
+SELECT *
+FROM employees
+ORDER BY salary DESC
+LIMIT 1;
+Output
+Name
+Salary
+Vikas
+90000
+
+This is a very common interview question.
+
+Top 3 Highest Salaries
+SELECT *
+FROM employees
+ORDER BY salary DESC
+LIMIT 3;
+Output
+90000
+
+70000
+
+55000
+
+Lowest 2 Salaries
+SELECT *
+FROM employees
+ORDER BY salary ASC
+LIMIT 2;
+Output
+40000
+
+45000
+
+SQL Server Uses TOP
+SQLite
+SELECT *
+FROM employees
+LIMIT 5;
+SQL Server
+SELECT TOP 5 *
+FROM employees;
+For your SQLite practice
+Only remember:
+LIMIT
+You don't need to write TOP in SQLite.
+
+How SQL Executes This Query
+Example
+SELECT name, salary
+FROM employees
+ORDER BY salary DESC
+LIMIT 3;
+Execution:
+Step 1
+Read employees table
+
+↓
+
+Step 2
+Select required columns
+
+↓
+
+Step 3
+Sort salaries (highest to lowest)
+
+↓
+
+Step 4
+Return first 3 rows
+
+Practice Questions
+Q1
+Show all departments.
+<details> <summary>Answer</summary>
+SELECT department
+FROM employees;
+</details>
+Q2
+Show unique departments.
+<details> <summary>Answer</summary>
+SELECT DISTINCT department
+FROM employees;
+</details>
+Q3
+Show all employees sorted by salary (low to high).
+SELECT *
+FROM employees
+ORDER BY salary ASC;
+
+Q4
+Show all employees sorted by salary (high to low).
+SELECT *
+FROM employees
+ORDER BY salary DESC;
+
+Q5
+Display employee names alphabetically.
+SELECT name
+FROM employees
+ORDER BY name ASC;
+
+Q6
+Display oldest employee first.
+SELECT *
+FROM employees
+ORDER BY age DESC;
+
+Q7
+Display first 2 employees.
+SELECT *
+FROM employees
+LIMIT 2;
+
+Q8
+Display highest salary employee.
+SELECT *
+FROM employees
+ORDER BY salary DESC
+LIMIT 1;
+
+Q9
+Display top 3 highest-paid employees.
+SELECT *
+FROM employees
+ORDER BY salary DESC
+LIMIT 3;
+
+Q10
+Display 2 employees with the lowest salaries.
+SELECT *
+FROM employees
+ORDER BY salary ASC
+LIMIT 2;
+
+Interview Questions
+1. What is DISTINCT?
+Answer:
+DISTINCT returns only unique values by removing duplicate rows from the query result.
+
+2. Does DISTINCT modify the table?
+Answer:
+No. It only affects the result returned by the query.
+
+3. What is ORDER BY?
+Answer:
+ORDER BY sorts the query result in ascending or descending order based on one or more columns.
+
+4. What is the default sorting order?
+Answer:
+Ascending (ASC).
+So these are equivalent:
+ORDER BY salary;
+ORDER BY salary ASC;
+
+5. What is the difference between ASC and DESC?
+Answer:
+ASC → Lowest to highest, A to Z.
+DESC → Highest to lowest, Z to A.
+
+6. What is LIMIT?
+Answer:
+LIMIT restricts the number of rows returned by the query. It's commonly used for pagination and fetching the top N records.
+
+7. What is TOP?
+Answer:
+TOP is used in SQL Server to limit the number of rows. In SQLite and MySQL, LIMIT is used instead.
+
+8. How do you find the highest salary?
+Answer:
+SELECT *
+FROM employees
+ORDER BY salary DESC
+LIMIT 1;
+
+9. How do you find the top 5 highest-paid employees?
+Answer:
+SELECT *
+FROM employees
+ORDER BY salary DESC
+LIMIT 5;
+
+10. Can ORDER BY sort multiple columns?
+Answer:
+Yes.
+Example:
+SELECT *
+FROM employees
+ORDER BY department ASC,
+         salary DESC;
+This sorts by department first, then by salary within each department.
+
+Day 4
+Aliases (AS) and Arithmetic Operations (+, -,
+*, /):-
+We'll continue using the same employees table.
+id	name	age	department	salary
+1	Rahul	25	IT	50000
+2	Amit	30	HR	45000
+3	Neha	28	IT	70000
+4	Priya	26	Sales	40000
+5	Vikas	35	Finance	90000
+6	Rohit	29	HR	55000
+Part 1: Column Alias (AS)
+What is an Alias?
+An alias is a temporary name given to a column or table.
+Example 1
+Instead of displaying the heading salary, display Employee Salary.
+SELECT salary AS "Employee Salary"
+FROM employees;
+Output
+Employee Salary
+50000
+45000
+70000
+40000
+90000
+55000
+Example 2
+Rename multiple columns.
+SELECT
+    name AS Employee_Name,
+    department AS Dept,
+    salary AS Salary
+FROM employees;
+Output
+Employee_Name	Dept	Salary
+Rahul	IT	50000
+Amit	HR	45000
+...	...	...
+Can We Skip AS?
+Yes.
+These two queries are the same:
+SELECT salary AS Salary
+FROM employees;
+SELECT salary Salary
+FROM employees;
+Interview Tip
+Always use AS because it makes your SQL easier to read.
+Part 2: Table Alias
+Suppose your table name is very long.
+employee_information_details
+Writing it repeatedly is inconvenient.
+Instead, give it a short name.
+Syntax
+SELECT alias.column_name
+FROM table_name AS alias;
+Example
+SELECT e.name,
+       e.salary
+FROM employees AS e;
+Output
+name	salary
+Rahul	50000
+Amit	45000
+...	...
+Here:
+employees = original table
+e = temporary alias
+Without Alias
+SELECT employees.name,
+       employees.salary
+FROM employees;
+Works, but is longer.
+
+Why Use Table Aliases?
+
+Imagine joining two tables:
+SELECT e.name,
+       d.department_name
+FROM employees AS e
+JOIN departments AS d
+ON e.department_name = d.department_name;
+Table aliases make JOIN queries much shorter and easier to read.
+Part 3: Arithmetic Operations
+SQL can perform calculations.
+Operators:
+Operator	Meaning
++	Addition
+-	Subtraction
+*	Multiplication
+/	Division
+Addition (+)
+Suppose everyone gets a ₹5,000 bonus.
+SELECT
+    name,
+    salary,
+    salary + 5000 AS New_Salary
+FROM employees;
+
+
+Output
+Name	Salary	New_Salary
+Rahul	50000	55000
+Amit	45000	50000
+...	...	...
+Subtraction (-)
+Suppose ₹2,000 tax is deducted.
+SELECT
+    name,
+    salary,
+    salary - 2000 AS Salary_After_Tax
+FROM employees;
+Multiplication (*)
+Suppose salary doubles.
+SELECT
+    name,
+    salary,
+    salary * 2 AS Double_Salary
+FROM employees;
+Division (/)
+Monthly salary from yearly salary.
+SELECT
+    name,
+    salary,
+    salary / 12 AS Monthly_Salary
+FROM employees;
+SQLite returns integer results because salary is an integer column.
+Multiple Calculations
+SELECT
+    name,
+    salary,
+    salary + 5000 AS Bonus,
+    salary * 2 AS Double_Salary,
+    salary / 12 AS Monthly
+FROM employees;
+Arithmetic Using Age
+Increase everyone's age by 1.
+SELECT
+    name,
+    age,
+    age + 1 AS Next_Year_Age
+FROM employees;
+Practice Questions
+Q1
+Display employee names with the heading Employee Name.
+SELECT name AS "Employee Name"
+FROM employees;
+Q2
+Display salary as Monthly Salary.
+SELECT salary AS "Monthly Salary"
+FROM employees;
+Q3
+Display employee names and salary using table alias.
+SELECT e.name,
+       e.salary
+FROM employees AS e;
+Q4
+Give every employee a ₹10,000 bonus.
+SELECT
+    name,
+    salary,
+    salary + 10000 AS New_Salary
+FROM employees;
+Q5
+Subtract ₹3,000 from every salary.
+SELECT
+    name,
+    salary,
+    salary - 3000 AS Salary_After_Deduction
+FROM employees;
+Q6
+Double every salary.
+SELECT
+    name,
+    salary,
+    salary * 2 AS Double_Salary
+FROM employees;
+Q7
+Find monthly salary.
+SELECT
+    name,
+    salary,
+    salary / 12 AS Monthly_Salary
+FROM employees;
+Q8
+Increase everyone's age by 5 years.
+SELECT
+    name,
+    age,
+    age + 5 AS Future_Age
+FROM employees;
+Q9
+Show employee names and departments using aliases.
+SELECT
+    name AS Employee,
+    department AS Department
+FROM employees;
+Q10
+Use a table alias to display all employee details.
+SELECT e.*
+FROM employees AS e;
+
+Interview Questions
+1. What is an alias in SQL?
+Answer:
+An alias is a temporary name given to a column or table to make query results more readable.
+2. Does an alias change the actual column name?
+Answer:
+No. It only changes the name displayed in the query result.
+3. Why do we use table aliases?
+Answer:
+Table aliases make queries shorter and are especially useful when working with joins involving multiple tables.
+4. Can you use AS for both columns and tables?
+Answer:
+Yes.
+Example:
+SELECT e.name AS Employee_Name
+FROM employees AS e;
+5. Which arithmetic operators can SQL use?
+Answer:
++ Addition
+- Subtraction
+* Multiplication
+/ Division
+
+Day 5 
+DDL (Data Definition Language)
+🎯 Today's Goal
+By the end of today, you'll understand:
+✅ CREATE
+✅ ALTER
+✅ DROP
+✅ TRUNCATE (Interview concept)
+✅ RENAME
+✅ Difference between DROP and TRUNCATE
+
+What is DDL?
+DDL stands for Data Definition Language.
+DDL commands are used to create or change the structure of database objects like tables.
+Think of building a house:
+CREATE → Build a new house
+ALTER → Add a new room
+RENAME → Change the house name
+DROP → Demolish the house
+Notice these commands work on the structure, not just the data.
+
+1. CREATE
+What is CREATE?
+CREATE is used to create a new database object.
+Examples:
+Table
+Database (not in SQLite)
+View
+Index
+
+Syntax
+CREATE TABLE table_name (
+    column1 datatype,
+    column2 datatype
+);
+
+Example
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    age INTEGER
+);
+Now check your tables:
+.tables
+Output
+employees
+students
+
+Insert Some Data
+INSERT INTO students VALUES
+(1,'Rahul',21),
+(2,'Neha',22),
+(3,'Amit',20);
+View data:
+SELECT * FROM students;
+
+2. ALTER
+What is ALTER?
+ALTER changes the structure of an existing table.
+For example:
+Today:
+Students
+
+ID
+Name
+Age
+Tomorrow:
+Students
+
+ID
+Name
+Age
+City
+You don't create a new table.
+You modify the existing one.
+
+SQLite supports ADD COLUMN
+ALTER TABLE students
+ADD COLUMN city TEXT;
+Now view the structure:
+.schema students
+Output
+CREATE TABLE students (
+ id INTEGER PRIMARY KEY,
+ name TEXT,
+ age INTEGER,
+ city TEXT
+);
+
+Update the New Column
+UPDATE students
+SET city='Noida'
+WHERE id=1;
+
+Important Note
+SQLite does not support every ALTER operation that MySQL or SQL Server supports.
+For interviews, you should know these common operations:
+ALTER TABLE employees
+ADD COLUMN email VARCHAR(100);
+ALTER TABLE employees
+DROP COLUMN email;
+ALTER TABLE employees
+MODIFY COLUMN salary BIGINT;
+The last two are not supported directly in SQLite, but they are common interview questions.
+
+3. DROP
+What is DROP?
+DROP completely removes a table.
+Imagine deleting the entire building.
+Both:
+Table
+Data
+are removed.
+
+Syntax
+DROP TABLE students;
+Now check:
+.tables
+The students table is gone.
+Trying:
+SELECT * FROM students;
+Results in:
+no such table: students
+
+4. TRUNCATE
+What is TRUNCATE?
+TRUNCATE removes all rows from a table.
+But...
+The table itself still exists.
+Think of it like this:
+A classroom
+Before
+Students
+
+Rahul
+Neha
+Amit
+After TRUNCATE
+Students
+
+(empty)
+The classroom still exists.
+Only the students are gone.
+
+SQLite
+SQLite does not support:
+TRUNCATE TABLE students;
+You'll get an error.
+Instead, use:
+DELETE FROM students;
+to remove all rows.
+
+5. RENAME
+Rename a table.
+Example
+ALTER TABLE students
+RENAME TO college_students;
+Now:
+.tables
+Output
+college_students
+employees
+
+Difference Between DROP and TRUNCATE
+This is one of the most common interview questions.
+Feature
+DROP
+TRUNCATE
+Deletes data
+✅ Yes
+✅ Yes
+Deletes table
+✅ Yes
+❌ No
+Table remains?
+❌ No
+✅ Yes
+Structure remains?
+❌ No
+✅ Yes
+Can insert again immediately?
+❌ Must recreate the table
+✅ Yes
+
+
+Example
+Before
+students
+
+Rahul
+Neha
+Amit
+DROP
+DROP TABLE students;
+After
+Nothing exists.
+
+TRUNCATE
+TRUNCATE TABLE students;
+After
+students
+
+(no rows)
+The table is still there.
+
+SQLite Equivalent of TRUNCATE
+DELETE FROM students;
+Removes all rows.
+The table remains.
+
+Practice Questions
+Q1
+Create a table called products.
+CREATE TABLE products(
+    id INTEGER PRIMARY KEY,
+    product_name TEXT,
+    price INTEGER
+);
+
+Q2
+Insert data.
+INSERT INTO products VALUES
+(1,'Laptop',50000),
+(2,'Mouse',800),
+(3,'Keyboard',1500);
+
+Q3
+View all products.
+SELECT * FROM products;
+
+Q4
+Add a new column.
+ALTER TABLE products
+ADD COLUMN brand TEXT;
+
+Q5
+Rename the table.
+ALTER TABLE products
+RENAME TO electronic_products;
+
+Q6
+Display all tables.
+.tables
+
+Q7
+See the table structure.
+.schema electronic_products
+
+Q8
+Delete all rows (SQLite equivalent of TRUNCATE).
+DELETE FROM electronic_products;
+
+Q9
+Drop the table.
+DROP TABLE electronic_products;
+
+Q10
+Verify the table is deleted.
+.tables
+Interview Questions
+1. What is DDL?
+Answer:
+DDL (Data Definition Language) consists of SQL commands used to create, modify, rename, and delete database objects such as tables.
+
+2. What is CREATE?
+Answer:
+CREATE is used to create new database objects like tables, databases, views, and indexes.
+
+3. What is ALTER?
+Answer:
+ALTER modifies the structure of an existing table, such as adding a new column or renaming the table.
+
+4. What is DROP?
+Answer:
+DROP permanently removes both the table and all of its data.
+
+5. What is TRUNCATE?
+Answer:
+TRUNCATE removes all rows from a table while keeping the table structure intact. (Not supported in SQLite.)
+
+6. What is the difference between DROP and TRUNCATE?
+Answer:
+DROP removes both the table and its data.
+TRUNCATE removes only the data; the table structure remains.
+
+7. Does SQLite support TRUNCATE?
+Answer:
+No. In SQLite, use:
+DELETE FROM table_name;
+to remove all rows.
+
+Day 6 
+DML (Data Manipulation Language)
+🎯 Today's Goal
+By the end of today, you'll understand:
+✅ INSERT
+✅ UPDATE
+✅ DELETE
+✅ Why WHERE is very important in UPDATE and DELETE
+✅ Common interview questions
+
+What is DML?
+DML stands for Data Manipulation Language.
+Unlike DDL (which changes the table structure), DML changes the data inside the table.
+Think of a notebook:
+DDL → Create or change the notebook.
+DML → Write, edit, or erase the notes inside it.
+
+Sample Table
+We'll use this table throughout today's lesson.
+CREATE TABLE employees (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    age INTEGER,
+    department TEXT,
+    salary INTEGER
+);
+Insert the data:
+INSERT INTO employees VALUES
+(1,'Rahul',25,'IT',50000),
+(2,'Amit',30,'HR',45000),
+(3,'Neha',28,'IT',70000),
+(4,'Priya',26,'Sales',40000),
+(5,'Vikas',35,'Finance',90000),
+(6,'Rohit',29,'HR',55000);
+View the data:
+SELECT * FROM employees;
+id
+name
+age
+department
+salary
+1
+Rahul
+25
+IT
+50000
+2
+Amit
+30
+HR
+45000
+3
+Neha
+28
+IT
+70000
+4
+Priya
+26
+Sales
+40000
+5
+Vikas
+35
+Finance
+90000
+6
+Rohit
+29
+HR
+55000
+
+
+1. INSERT
+What is INSERT?
+INSERT is used to add new rows into a table.
+Think of adding a new employee to the company database.
+
+Syntax
+INSERT INTO table_name
+VALUES (...);
+
+Example 1
+INSERT INTO employees
+VALUES (7,'Ankit',27,'Marketing',60000);
+Now check:
+SELECT * FROM employees;
+You'll see a new employee has been added.
+
+Example 2 (Recommended)
+Always specify the column names.
+INSERT INTO employees
+(id, name, age, department, salary)
+VALUES
+(8,'Simran',24,'HR',48000);
+This is safer because it still works if the table structure changes later.
+
+2. UPDATE
+What is UPDATE?
+UPDATE changes existing data.
+Imagine Rahul gets a salary increase.
+
+Syntax
+UPDATE table_name
+SET column = value
+WHERE condition;
+
+Example 1
+Increase Rahul's salary.
+UPDATE employees
+SET salary = 55000
+WHERE id = 1;
+Check:
+SELECT * FROM employees;
+Rahul's salary is now 55000.
+
+Update Multiple Columns
+UPDATE employees
+SET salary = 60000,
+    department = 'Development'
+WHERE id = 2;
+Amit's salary and department are both updated.
+
+🚨 Why WHERE is Important
+Suppose you accidentally write:
+UPDATE employees
+SET salary = 100000;
+There is no WHERE clause.
+What happens?
+Every employee's salary becomes:
+100000
+100000
+100000
+100000
+100000
+100000
+This is a common real-world mistake.
+Always check your WHERE clause before running an UPDATE.
+
+3. DELETE
+What is DELETE?
+DELETE removes rows from a table.
+The table remains.
+Only the selected rows are removed.
+
+Syntax
+DELETE FROM table_name
+WHERE condition;
+
+Example
+Delete employee with id = 4.
+DELETE FROM employees
+WHERE id = 4;
+Now:
+SELECT * FROM employees;
+Priya is gone.
+
+🚨 DELETE Without WHERE
+Suppose you run:
+DELETE FROM employees;
+What happens?
+Every row is deleted.
+The table still exists.
+But it becomes empty.
+employees
+
+(no rows)
+This is why WHERE is so important.
+
+UPDATE vs DELETE
+UPDATE
+Changes existing rows.
+Example:
+UPDATE employees
+SET salary = 65000
+WHERE id = 3;
+Neha still exists.
+Only her salary changes.
+
+DELETE
+Removes rows completely.
+DELETE FROM employees
+WHERE id = 3;
+Neha no longer exists in the table.
+
+Real-Life Example
+Suppose a company database contains:
+id
+Name
+Salary
+1
+Rahul
+50000
+
+Salary increase
+UPDATE employees
+SET salary = 55000
+WHERE id=1;
+Employee remains.
+
+Employee resigns
+DELETE FROM employees
+WHERE id=1;
+Employee record is removed.
+
+Practice Questions
+Q1
+Insert a new employee.
+INSERT INTO employees
+VALUES (9,'Karan',31,'Sales',52000);
+
+Q2
+Increase Rahul's salary to ₹60,000.
+UPDATE employees
+SET salary = 60000
+WHERE name='Rahul';
+
+Q3
+Change Amit's department to Finance.
+UPDATE employees
+SET department='Finance'
+WHERE name='Amit';
+
+Q4
+Increase Rohit's age by 1 year.
+UPDATE employees
+SET age = age + 1
+WHERE name='Rohit';
+Notice this:
+age = age + 1
+updates the existing value instead of replacing it with a fixed number.
+
+Q5
+Delete employee Priya.
+DELETE FROM employees
+WHERE name='Priya';
+
+Q6
+Delete employee whose id is 7.
+DELETE FROM employees
+WHERE id=7;
+
+Q7
+Add another employee.
+INSERT INTO employees
+VALUES (10,'Pooja',26,'HR',47000);
+
+Q8
+Increase every employee's salary by ₹5,000.
+UPDATE employees
+SET salary = salary + 5000;
+Notice there is no WHERE, so every row is updated. This is intentional here.
+
+Q9
+Delete all HR employees.
+DELETE FROM employees
+WHERE department='HR';
+
+Q10
+Display all remaining employees.
+SELECT * FROM employees;
+
+
+Interview Questions
+1. What is DML?
+Answer:
+DML (Data Manipulation Language) is used to insert, update, delete, and retrieve data from database tables.
+
+2. What is INSERT?
+Answer:
+INSERT adds new rows to a table.
+
+3. What is UPDATE?
+Answer:
+UPDATE modifies existing rows in a table.
+
+4. What is DELETE?
+Answer:
+DELETE removes rows from a table while keeping the table structure.
+
+5. Why is WHERE important in UPDATE?
+Answer:
+Without WHERE, every row in the table is updated.
+
+6. Why is WHERE important in DELETE?
+Answer:
+Without WHERE, every row in the table is deleted.
+
+7. What is the difference between DELETE and DROP?
+DELETE
+DROP
+Removes rows
+Removes the entire table
+Table remains
+Table is deleted
+Can use WHERE
+Cannot use WHERE
+
+Day 7:-
+
+Section A – SELECT & WHERE
+Q1. Display all employee details.
+SELECT * FROM employees;
+
+Q2. Display only the name and salary columns.
+SELECT name, salary
+FROM employees;
+
+Q3. Display employees whose salary is greater than ₹50,000.
+SELECT *
+FROM employees
+WHERE salary > 50000;
+
+Q4. Display employees whose age is less than 30.
+SELECT *
+FROM employees
+WHERE age < 30;
+
+Q5. Display employees who belong to the IT department.
+SELECT *
+FROM employees
+WHERE department = 'IT';
+
+Q6. Display employees whose salary is greater than or equal to ₹55,000.
+SELECT *
+FROM employees
+WHERE salary >= 55000;
+
+Q7. Display employees who do not belong to the HR department.
+SELECT *
+FROM employees
+WHERE department != 'HR';
+SQLite also supports:
+WHERE department <> 'HR';
+
+Q8. Display the names of employees whose age is exactly 29.
+SELECT name
+FROM employees
+WHERE age = 29;
+
+Section B – DISTINCT, ORDER BY & LIMIT
+Q9. Display all unique departments.
+SELECT DISTINCT department
+FROM employees;
+
+Q10. Display all unique salaries.
+SELECT DISTINCT salary
+FROM employees;
+
+Q11. Display employees sorted by salary in ascending order.
+SELECT *
+FROM employees
+ORDER BY salary ASC;
+
+Q12. Display employees sorted by salary in descending order.
+SELECT *
+FROM employees
+ORDER BY salary DESC;
+
+Q13. Display employee names in alphabetical order.
+SELECT name
+FROM employees
+ORDER BY name ASC;
+
+Q14. Display employee names in reverse alphabetical order.
+SELECT name
+FROM employees
+ORDER BY name DESC;
+
+Q15. Display the top 3 highest-paid employees.
+SELECT *
+FROM employees
+ORDER BY salary DESC
+LIMIT 3;
+
+Q16. Display the employee with the lowest salary.
+SELECT *
+FROM employees
+ORDER BY salary ASC
+LIMIT 1;
+
+Section C – Aliases & Arithmetic
+Q17. Display employee names with the heading Employee Name.
+SELECT name AS "Employee Name"
+FROM employees;
+
+Q18. Display salary with the heading Current Salary.
+SELECT salary AS "Current Salary"
+FROM employees;
+
+Q19. Display employee names and salaries using a table alias.
+SELECT e.name, e.salary
+FROM employees AS e;
+
+Q20. Display employee salaries after adding a ₹5,000 bonus.
+SELECT
+    name,
+    salary,
+    salary + 5000 AS New_Salary
+FROM employees;
+
+Q21. Display employee salaries after deducting ₹2,000.
+SELECT
+    name,
+    salary,
+    salary - 2000 AS Salary_After_Deduction
+FROM employees;
+
+Q22. Display double the salary of every employee.
+SELECT
+    name,
+    salary,
+    salary * 2 AS Double_Salary
+FROM employees;
+
+Q23. Display each employee's monthly salary.
+SELECT
+    name,
+    salary,
+    salary / 12 AS Monthly_Salary
+FROM employees;
+
+Q24. Display each employee's age after 5 years.
+SELECT
+    name,
+    age,
+    age + 5 AS Future_Age
+FROM employees;
+
+Section D – DDL
+Q25. Create a departments table.
+CREATE TABLE departments (
+    id INTEGER PRIMARY KEY,
+    department_name TEXT
+);
+
+Q26. Add a location column.
+ALTER TABLE departments
+ADD COLUMN location TEXT;
+
+Q27. Rename the table.
+ALTER TABLE departments
+RENAME TO company_departments;
+
+Q28. Remove the table permanently.
+DROP TABLE company_departments;
+
+Q29. Difference between DROP and TRUNCATE
+DROP
+TRUNCATE
+Deletes table and data
+Deletes only data
+Table no longer exists
+Table remains
+Structure removed
+Structure remains
+
+SQLite Note: SQLite does not support TRUNCATE. Use:
+DELETE FROM table_name;
+
+Section E – DML
+Q30. Insert a new employee.
+INSERT INTO employees
+VALUES (7,'Ankit',27,'Marketing',60000);
+
+Q31. Increase Rahul's salary to ₹60,000.
+UPDATE employees
+SET salary = 60000
+WHERE name = 'Rahul';
+
+Q32. Change Amit's department to Finance.
+UPDATE employees
+SET department = 'Finance'
+WHERE name = 'Amit';
+
+Q33. Increase Rohit's age by 1 year.
+UPDATE employees
+SET age = age + 1
+WHERE name = 'Rohit';
+
+Q34. Delete the employee whose id is 4.
+DELETE FROM employees
+WHERE id = 4;
+
+Q35. Delete all employees belonging to the HR department.
+DELETE FROM employees
+WHERE department = 'HR';
+
+Q36. Increase every employee's salary by ₹5,000.
+UPDATE employees
+SET salary = salary + 5000;
+
+Q37. Delete all employees whose salary is less than ₹50,000.
+DELETE FROM employees
+WHERE salary < 50000;
+
+Section F – Interview Theory
+Q38. What is SQL?
+Answer:
+SQL (Structured Query Language) is a language used to create, retrieve, update, delete, and manage data stored in relational databases.
+
+Q39. Difference between DDL and DML?
+DDL
+DML
+Changes table structure
+Changes table data
+Examples: CREATE, ALTER, DROP
+Examples: INSERT, UPDATE, DELETE
+
+
+Q40. Difference between DELETE, DROP, and TRUNCATE?
+DELETE
+TRUNCATE
+DROP
+Deletes selected/all rows
+Deletes all rows
+Deletes the entire table
+Table remains
+Table remains
+Table is removed
+Can use WHERE
+No WHERE
+No WHERE
+Supported in SQLite
+Not supported in SQLite
+Supported in SQLite
+
+
+Q41. Why is WHERE important in UPDATE?
+Without WHERE, every row in the table is updated.
+Example:
+UPDATE employees
+SET salary = 100000;
+All employees now have a salary of ₹100,000.
+
+Q42. Why is WHERE important in DELETE?
+Without WHERE, every row in the table is deleted.
+DELETE FROM employees;
+The table becomes empty.
+
+Q43. What is the purpose of DISTINCT?
+DISTINCT removes duplicate values from the query result.
+Example:
+SELECT DISTINCT department
+FROM employees;
+
+Q44. What is the purpose of ORDER BY?
+ORDER BY sorts the query result in ascending (ASC) or descending (DESC) order.
+
+Q45. Difference between ASC and DESC?
+ASC → Small to large, A to Z (default)
+DESC → Large to small, Z to A
+
+Q46. What is the purpose of LIMIT?
+LIMIT restricts the number of rows returned by a query.
+Example:
+SELECT *
+FROM employees
+LIMIT 5;
+
+Q47. What is an alias in SQL?
+An alias is a temporary name given to a column or table to improve readability.
+Example:
+SELECT salary AS Salary
+FROM employees;
+
+Q48. Why are table aliases useful?
+Table aliases make queries shorter and are especially useful when working with joins.
+Example:
+SELECT e.name, e.salary
+FROM employees AS e;
+
+Bonus Questions
+Q49. Find the highest-paid employee.
+SELECT *
+FROM employees
+ORDER BY salary DESC
+LIMIT 1;
+
+Q50. Find the youngest employee.
+SELECT *
+FROM employees
+ORDER BY age ASC
+LIMIT 1;
+
+
+Day 8 
+Filtering Conditions
+🎯 Today's Goal
+By the end of today, you'll be able to use:
+✅ AND
+✅ OR
+✅ NOT
+✅ IN
+✅ BETWEEN
+✅ LIKE
+We'll continue using the same employees table.
+
+Our Sample Table
+SELECT * FROM employees;
+id
+name
+age
+department
+salary
+1
+Rahul
+25
+IT
+50000
+2
+Amit
+30
+HR
+45000
+3
+Neha
+28
+IT
+70000
+4
+Priya
+26
+Sales
+40000
+5
+Vikas
+35
+Finance
+90000
+6
+Rohit
+29
+HR
+55000
+
+
+What is Filtering?
+Imagine your company has 10,000 employees.
+Your manager asks:
+"Show only IT employees."
+You don't want all 10,000 rows.
+You only want matching rows.
+This is called filtering.
+Filtering is done using the WHERE clause.
+SELECT *
+FROM employees
+WHERE condition;
+Everything you learn today goes after WHERE.
+
+1. AND Operator
+What is AND?
+AND means:
+Both conditions must be TRUE.
+Think of it like a security gate.
+To enter the office:
+Employee ID ✔️
+Fingerprint ✔️
+If even one is missing → Entry denied.
+
+Syntax
+SELECT *
+FROM employees
+WHERE condition1
+AND condition2;
+
+Example 1
+Show employees who:
+work in IT
+have salary greater than ₹60,000
+SELECT *
+FROM employees
+WHERE department = 'IT'
+AND salary > 60000;
+Output
+name
+department
+salary
+Neha
+IT
+70000
+
+Rahul is not included because:
+IT ✔️
+Salary > ₹60,000 ❌
+Both conditions must be true.
+
+Example 2
+Employees older than 25 and earning more than ₹50,000.
+SELECT *
+FROM employees
+WHERE age > 25
+AND salary > 50000;
+Output:
+Name
+Neha
+Vikas
+Rohit
+
+
+2. OR Operator
+What is OR?
+OR means:
+At least one condition must be TRUE.
+
+Example
+Show employees who are:
+in IT
+OR in HR
+SELECT *
+FROM employees
+WHERE department = 'IT'
+OR department = 'HR';
+Output
+|Rahul|
+|Amit|
+|Neha|
+|Rohit|
+
+Another Example
+SELECT *
+FROM employees
+WHERE salary > 80000
+OR age < 26;
+Output
+Rahul (age 25)
+Vikas (salary ₹90,000)
+Only one condition needs to be true.
+
+Difference Between AND and OR
+Suppose your manager says:
+AND
+Show employees from IT and salary above ₹60,000.
+Only:
+Neha
+
+OR
+Show employees from IT or salary above ₹60,000.
+Result:
+Rahul
+Neha
+Vikas
+OR always returns more rows because only one condition needs to match.
+
+3. NOT Operator
+What is NOT?
+NOT means:
+Opposite of the condition.
+
+Example
+Show employees who are not in HR.
+SELECT *
+FROM employees
+WHERE NOT department = 'HR';
+Output
+Rahul
+Neha
+Priya
+Vikas
+
+Another way (also valid):
+SELECT *
+FROM employees
+WHERE department != 'HR';
+or
+SELECT *
+FROM employees
+WHERE department <> 'HR';
+
+4. IN Operator
+Problem Without IN
+Suppose you want employees from:
+IT
+HR
+Finance
+You could write:
+SELECT *
+FROM employees
+WHERE department = 'IT'
+OR department = 'HR'
+OR department = 'Finance';
+Works, but it's long.
+
+Better Way
+SELECT *
+FROM employees
+WHERE department IN ('IT','HR','Finance');
+Much cleaner.
+
+Another Example
+Find employees whose age is 25, 28, or 35.
+SELECT *
+FROM employees
+WHERE age IN (25,28,35);
+Output
+Rahul
+Neha
+Vikas
+
+5. BETWEEN
+What is BETWEEN?
+Used to find values within a range.
+Think:
+Between 20 and 30.
+
+Syntax
+SELECT *
+FROM employees
+WHERE salary BETWEEN 45000 AND 70000;
+This includes:
+₹45,000 ✔️
+₹50,000 ✔️
+₹55,000 ✔️
+₹70,000 ✔️
+
+Output
+Amit
+Rahul
+Rohit
+Neha
+
+Important
+BETWEEN is inclusive.
+It includes both start and end values.
+
+Age Example
+SELECT *
+FROM employees
+WHERE age BETWEEN 26 AND 30;
+Output
+Priya
+Neha
+Rohit
+Amit
+
+6. LIKE
+What is LIKE?
+LIKE searches for patterns in text.
+This is one of the most asked interview topics.
+
+Wildcards
+There are two important wildcards.
+Wildcard
+Meaning
+%
+Any number of characters
+_
+Exactly one character
+
+
+% Wildcard
+Starts With
+Find names starting with R.
+SELECT *
+FROM employees
+WHERE name LIKE 'R%';
+Output
+Rahul
+Rohit
+
+Ends With
+Find names ending with a.
+SELECT *
+FROM employees
+WHERE name LIKE '%a';
+Output
+Neha
+Priya
+
+Contains
+Find names containing h.
+SELECT *
+FROM employees
+WHERE name LIKE '%h%';
+Output
+Rahul
+Neha
+Rohit
+
+_ Wildcard
+_ means exactly one character.
+Example:
+SELECT *
+FROM employees
+WHERE name LIKE 'R____';
+This pattern means:
+Starts with R
+Followed by exactly 4 more characters
+Matches:
+Rahul
+Rohit
+(Both names have 5 letters.)
+
+Combining Conditions
+Employees from IT whose salary is between ₹40,000 and ₹80,000.
+SELECT *
+FROM employees
+WHERE department='IT'
+AND salary BETWEEN 40000 AND 80000;
+
+Employees in HR or Finance.
+SELECT *
+FROM employees
+WHERE department IN ('HR','Finance');
+
+Names starting with R and salary above ₹50,000.
+SELECT *
+FROM employees
+WHERE name LIKE 'R%'
+AND salary > 50000;
+
+For example, Day 8 Practice Questions with Answers
+Q1. Display employees from the IT department.
+Answer:
+SELECT *
+FROM employees
+WHERE department = 'IT';
+
+Q2. Display employees from the HR department earning more than ₹50,000.
+Answer:
+SELECT *
+FROM employees
+WHERE department = 'HR'
+AND salary > 50000;
+
+Q3. Display employees from IT or Finance.
+Answer:
+SELECT *
+FROM employees
+WHERE department = 'IT'
+OR department = 'Finance';
+
+Q4. Display employees who are not in Sales.
+Answer:
+SELECT *
+FROM employees
+WHERE department != 'Sales';
+
+Q5. Display employees whose department is IT, HR, or Finance.
+Answer:
+SELECT *
+FROM employees
+WHERE department IN ('IT', 'HR', 'Finance');
+
+Q6. Display employees whose salary is between ₹45,000 and ₹70,000.
+Answer:
+SELECT *
+FROM employees
+WHERE salary BETWEEN 45000 AND 70000;
+
+Q7. Display employees whose age is between 26 and 30.
+Answer:
+SELECT *
+FROM employees
+WHERE age BETWEEN 26 AND 30;
+
+Q8. Display employees whose names start with R.
+Answer:
+SELECT *
+FROM employees
+WHERE name LIKE 'R%';
+
+Q9. Display employees whose names end with a.
+Answer:
+SELECT *
+FROM employees
+WHERE name LIKE '%a';
+
+Q10. Display employees whose names contain the letter h.
+Answer:
+SELECT *
+FROM employees
+WHERE name LIKE '%h%';
+
+Q11. Display employees from IT whose salary is greater than ₹60,000.
+Answer:
+SELECT *
+FROM employees
+WHERE department = 'IT'
+AND salary > 60000;
+
+Q12. Display employees from HR or Sales.
+Answer:
+SELECT *
+FROM employees
+WHERE department = 'HR'
+OR department = 'Sales';
+
+Q13. Display employees whose salary is not ₹50,000.
+Answer:
+SELECT *
+FROM employees
+WHERE salary != 50000;
+
+Q14. Display employees whose names start with N.
+Answer:
+SELECT *
+FROM employees
+WHERE name LIKE 'N%';
+
+Q15. Display employees whose age is 25, 28, or 35.
+Answer:
+SELECT *
+FROM employees
+WHERE age IN (25, 28, 35);
+
+Mini Challenge Answers
+Q1. Find employees whose age is between 25 and 30 and department is IT.
+SELECT *
+FROM employees
+WHERE age BETWEEN 25 AND 30
+AND department = 'IT';
+
+Q2. Find employees whose salary is greater than ₹50,000 and are not in HR.
+SELECT *
+FROM employees
+WHERE salary > 50000
+AND department != 'HR';
+
+Q3. Find employees whose names contain the letter o.
+SELECT *
+FROM employees
+WHERE name LIKE '%o%';
+
+Q4. Find employees in IT or Sales whose salary is greater than ₹45,000.
+SELECT *
+FROM employees
+WHERE (department = 'IT' OR department = 'Sales')
+AND salary > 45000;
+Interview Tip: Notice the parentheses. They make the intended logic clear and avoid mistakes when combining AND and OR.
+
+Q5. Find employees whose names end with t.
+SELECT *
+FROM employees
+WHERE name LIKE '%t';
+Interview Questions
+1. What is the difference between AND and OR?
+Answer:
+AND → All conditions must be true.
+OR → At least one condition must be true.
+
+2. What does NOT do?
+Answer:
+It returns rows that do not satisfy the given condition.
+
+3. Why use IN instead of multiple OR conditions?
+Answer:
+IN makes queries shorter, cleaner, and easier to read.
+
+4. Is BETWEEN inclusive?
+Answer:
+Yes. It includes both the starting and ending values.
+Example:
+WHERE salary BETWEEN 45000 AND 70000;
+This includes ₹45,000 and ₹70,000.
+
+5. What is the difference between % and _ in LIKE?
+Answer:
+% → Zero or more characters.
+_ → Exactly one character.
+
+
+
+
+Day 9
+ NULL Handling
+Interview Importance: ⭐⭐⭐⭐⭐ (Very High)
+Almost every SQL interview contains at least one question related to NULL.
+
+🎯 Today's Goal
+By the end of today, you'll understand:
+✅ What is NULL
+✅ IS NULL
+✅ IS NOT NULL
+✅ Difference between NULL and an empty string ('')
+✅ COALESCE()
+✅ Common interview questions
+✅ SQLite vs MySQL vs SQL Server differences
+
+Database Compatibility
+Feature
+SQLite
+MySQL
+PostgreSQL
+SQL Server
+IS NULL
+✅
+✅
+✅
+✅
+IS NOT NULL
+✅
+✅
+✅
+✅
+COALESCE()
+✅
+✅
+✅
+✅
+Empty String ('')
+✅
+✅
+✅
+✅
+
+Good news: Everything you learn today works the same way in SQLite, MySQL, PostgreSQL, and SQL Server.
+
+What is NULL?
+Many beginners think NULL means:
+"Nothing"
+This is not exactly correct.
+NULL means:
+The value is unknown or missing.
+
+Real-Life Example
+Imagine a company's employee database.
+Name
+Phone Number
+Rahul
+9876543210
+Neha
+NULL
+
+Does Neha have no phone?
+We don't know.
+Maybe:
+She didn't provide it.
+It hasn't been entered yet.
+The information is missing.
+That's why SQL stores it as NULL.
+
+NULL is NOT Zero
+Salary = 0
+Means:
+The salary is exactly ₹0.
+
+Salary = NULL
+Means:
+We don't know the salary.
+
+NULL is NOT an Empty String
+Suppose:
+Name = ''
+Means:
+The value is an empty text.
+
+Name = NULL
+Means:
+The value is unknown.
+These are completely different.
+
+Let's Create a Table
+Create a new table.
+CREATE TABLE employees_null (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    email TEXT,
+    phone TEXT,
+    salary INTEGER
+);
+Insert data.
+INSERT INTO employees_null
+VALUES
+(1,'Rahul','rahul@gmail.com','9876543210',50000),
+(2,'Amit',NULL,'9876543211',45000),
+(3,'Neha','neha@gmail.com',NULL,70000),
+(4,'Priya',NULL,NULL,40000),
+(5,'Vikas','', '9876543215',90000);
+View the data.
+SELECT *
+FROM employees_null;
+id
+name
+email
+phone
+salary
+1
+Rahul
+rahul@gmail.com
+9876543210
+50000
+2
+Amit
+NULL
+9876543211
+45000
+3
+Neha
+neha@gmail.com
+NULL
+70000
+4
+Priya
+NULL
+NULL
+40000
+5
+Vikas
+''
+9876543215
+90000
+
+Notice:
+Amit's email = NULL
+Priya's email = NULL
+Vikas's email = '' (empty string)
+
+1. IS NULL
+What is IS NULL?
+Used to find rows where a column has NULL.
+
+Syntax
+SELECT *
+FROM table_name
+WHERE column_name IS NULL;
+
+Example
+Find employees whose email is missing.
+SELECT *
+FROM employees_null
+WHERE email IS NULL;
+Output
+Name
+Amit
+Priya
+
+
+Very Important Interview Point
+Many beginners write:
+SELECT *
+FROM employees_null
+WHERE email = NULL;
+❌ Wrong.
+This returns no rows.
+
+Correct:
+WHERE email IS NULL;
+✅ Always use IS NULL.
+
+2. IS NOT NULL
+Find rows where the value exists.
+
+Syntax
+SELECT *
+FROM employees_null
+WHERE column_name IS NOT NULL;
+
+Example
+SELECT *
+FROM employees_null
+WHERE phone IS NOT NULL;
+Output
+Rahul
+Amit
+Vikas
+
+Difference Between NULL and Empty String
+This is one of the most common interview questions.
+Look again:
+Name
+Email
+Amit
+NULL
+Vikas
+''
+
+They are different.
+
+NULL
+Means:
+Unknown value.
+
+Empty String
+Means:
+The value is known, but it contains no characters.
+Length = 0.
+
+Find Empty String
+SELECT *
+FROM employees_null
+WHERE email = '';
+Output
+Vikas
+
+Find NULL
+SELECT *
+FROM employees_null
+WHERE email IS NULL;
+Output
+Amit
+Priya
+
+COALESCE()
+This is an interview favorite.
+
+What does COALESCE() do?
+Returns the first non-NULL value.
+
+Syntax
+COALESCE(value1,value2,value3,...)
+SQL checks values from left to right.
+Returns the first value that is not NULL.
+
+Example
+SELECT
+name,
+COALESCE(email,'Email Not Available')
+FROM employees_null;
+Output
+Name
+Email
+Rahul
+rahul@gmail.com
+Amit
+Email Not Available
+Neha
+neha@gmail.com
+Priya
+Email Not Available
+Vikas
+''
+
+Notice something important.
+Vikas still shows an empty string.
+Why?
+Because empty string is not NULL.
+COALESCE() only replaces NULL values.
+
+Another Example
+SELECT
+name,
+COALESCE(phone,'No Phone')
+FROM employees_null;
+Output
+Rahul → 9876543210
+Neha → No Phone
+
+Multiple Values
+SELECT
+COALESCE(NULL,NULL,'SQL',NULL);
+Output
+SQL
+It returns the first non-NULL value.
+
+Practice Questions
+Q1
+Find employees whose email is NULL.
+Answer
+SELECT *
+FROM employees_null
+WHERE email IS NULL;
+
+Q2
+Find employees whose phone number is NOT NULL.
+Answer
+SELECT *
+FROM employees_null
+WHERE phone IS NOT NULL;
+
+Q3
+Find employees whose email is an empty string.
+Answer
+SELECT *
+FROM employees_null
+WHERE email = '';
+
+Q4
+Replace NULL emails with "Not Available".
+Answer
+SELECT
+name,
+COALESCE(email,'Not Available') AS email
+FROM employees_null;
+
+Q5
+Replace NULL phone numbers with "No Phone".
+Answer
+SELECT
+name,
+COALESCE(phone,'No Phone') AS phone
+FROM employees_null;
+
+Q6
+Find employees whose phone number is NULL.
+Answer
+SELECT *
+FROM employees_null
+WHERE phone IS NULL;
+
+Q7
+Find employees whose email is NOT NULL.
+Answer
+SELECT *
+FROM employees_null
+WHERE email IS NOT NULL;
+
+Q8
+Display all employees and replace NULL salary with 0.
+Answer
+SELECT
+name,
+COALESCE(salary,0) AS salary
+FROM employees_null;
+
+Q9
+Display employee names and email.
+If email is NULL show:
+No Email
+Answer
+SELECT
+name,
+COALESCE(email,'No Email') AS email
+FROM employees_null;
+
+Q10
+Return the first non-NULL value.
+Answer
+SELECT COALESCE(NULL,NULL,'SQLite',NULL);
+Output
+SQLite
+
+Interview Questions
+1. What is NULL?
+Answer:
+NULL represents a missing or unknown value.
+
+2. Can you compare NULL using =?
+Answer:
+No. Use IS NULL or IS NOT NULL.
+
+3. What is the difference between NULL and an empty string?
+Answer:
+NULL → Unknown or missing value.
+'' → A known text value with zero characters.
+
+4. What does COALESCE() do?
+Answer:
+It returns the first non-NULL value from the list of expressions.
+
+5. Does COALESCE() replace empty strings?
+Answer:
+No. It only replaces NULL values.
+
+6."Show the first available contact information. Use email if available, otherwise phone."
+*Then COALESCE() becomes very useful.
+SELECT
+    name,
+    COALESCE(email, phone, 'No Contact') AS contact
+FROM employees_null;
+
+
+
+
+
+
+Day 10 
+Aggregate Functions
+🎯 Today's Goal
+By the end of today, you'll understand:
+✅ COUNT()
+✅ SUM()
+✅ AVG()
+✅ MIN()
+✅ MAX()
+✅ How NULL affects aggregate functions
+✅ SQLite vs MySQL vs SQL Server differences
+✅ Practice questions with answers
+✅ Interview questions with answers
+
+Database Compatibility
+Function
+SQLite
+MySQL
+PostgreSQL
+SQL Server
+COUNT()
+✅
+✅
+✅
+✅
+SUM()
+✅
+✅
+✅
+✅
+AVG()
+✅
+✅
+✅
+✅
+MIN()
+✅
+✅
+✅
+✅
+MAX()
+✅
+✅
+✅
+✅
+
+✅ Good news! Everything you learn today works the same in SQLite, MySQL, PostgreSQL, and SQL Server.
+
+Sample Table
+We'll continue using your employees table.
+SELECT * FROM employees;
+id
+name
+age
+department
+salary
+1
+Rahul
+25
+IT
+50000
+2
+Amit
+30
+HR
+45000
+3
+Neha
+28
+IT
+70000
+4
+Priya
+26
+Sales
+40000
+5
+Vikas
+35
+Finance
+90000
+6
+Rohit
+29
+HR
+55000
+
+
+What are Aggregate Functions?
+Suppose your manager asks:
+How many employees are there?
+What is the total salary?
+What is the average salary?
+Who earns the highest salary?
+You don't need every row.
+You need one summarized answer.
+That's exactly what aggregate functions do.
+
+1. COUNT()
+What is COUNT()?
+It counts rows.
+
+Syntax
+SELECT COUNT(*)
+FROM employees;
+
+Example 1: Count all employees
+SELECT COUNT(*)
+FROM employees;
+Output
+COUNT(*)
+6
+
+There are 6 employees.
+
+COUNT(column_name)
+SELECT COUNT(salary)
+FROM employees;
+Output:
+COUNT(salary)
+6
+
+Since every employee has a salary, the answer is also 6.
+
+Important Difference
+Let's use the employees_null table.
+name
+email
+Rahul
+rahul@gmail.com
+Amit
+NULL
+Neha
+neha@gmail.com
+Priya
+NULL
+Vikas
+''
+
+Example
+SELECT COUNT(email)
+FROM employees_null;
+Output:
+COUNT(email)
+3
+
+Why 3?
+Because COUNT(column) does not count NULL values.
+It counts:
+Rahul ✅
+Neha ✅
+Vikas ('') ✅ (empty string is not NULL)
+It skips:
+Amit ❌
+Priya ❌
+
+COUNT(*)
+SELECT COUNT(*)
+FROM employees_null;
+Output:
+COUNT(*)
+5
+
+COUNT(*) counts every row, including rows containing NULL values.
+
+Interview Question
+Difference between COUNT(*) and COUNT(column)?
+COUNT(*)
+COUNT(column)
+Counts all rows
+Counts only non-NULL values
+
+
+2. SUM()
+What is SUM()?
+Adds all numeric values together.
+
+Syntax
+SELECT SUM(salary)
+FROM employees;
+
+Example
+SELECT SUM(salary)
+FROM employees;
+Calculation:
+50000
+45000
+70000
+40000
+90000
+55000
+-------
+350000
+Output:
+SUM(salary)
+350000
+
+
+3. AVG()
+What is AVG()?
+Returns the average value.
+
+Example
+SELECT AVG(salary)
+FROM employees;
+Calculation:
+350000 ÷ 6
+= 58333.33
+Output:
+AVG(salary)
+58333.33
+
+
+AVG ignores NULL
+Suppose salaries are:
+50000
+NULL
+70000
+Average becomes:
+(50000 + 70000) / 2
+NOT
+120000 / 3
+NULL values are ignored.
+
+4. MIN()
+What is MIN()?
+Returns the smallest value.
+
+Example
+SELECT MIN(salary)
+FROM employees;
+Output:
+MIN(salary)
+40000
+
+Priya has the lowest salary.
+
+Another Example
+SELECT MIN(age)
+FROM employees;
+Output:
+MIN(age)
+25
+
+
+5. MAX()
+What is MAX()?
+Returns the largest value.
+
+Example
+SELECT MAX(salary)
+FROM employees;
+Output:
+MAX(salary)
+90000
+
+
+Another Example
+SELECT MAX(age)
+FROM employees;
+Output:
+MAX(age)
+35
+
+
+Aggregate Functions with WHERE
+You can filter rows before applying the aggregate.
+
+Example
+Total salary of IT employees.
+SELECT SUM(salary)
+FROM employees
+WHERE department = 'IT';
+Calculation:
+50000
+70000
+-------
+120000
+Output:
+SUM(salary)
+120000
+
+
+Average salary in HR.
+SELECT AVG(salary)
+FROM employees
+WHERE department = 'HR';
+Output:
+(45000 + 55000) / 2 = 50000
+
+Highest salary in Finance.
+SELECT MAX(salary)
+FROM employees
+WHERE department = 'Finance';
+Output:
+90000
+
+Using Aliases
+Instead of:
+SELECT AVG(salary)
+FROM employees;
+Use:
+SELECT AVG(salary) AS Average_Salary
+FROM employees;
+Output:
+Average_Salary
+58333.33
+
+This makes reports easier to read.
+
+Practice Questions (with Answers)
+Q1. Count all employees.
+SELECT COUNT(*)
+FROM employees;
+
+Q2. Count employees whose salary is greater than ₹50,000.
+SELECT COUNT(*)
+FROM employees
+WHERE salary > 50000;
+
+Q3. Find the total salary paid to all employees.
+SELECT SUM(salary)
+FROM employees;
+
+Q4. Find the average salary.
+SELECT AVG(salary)
+FROM employees;
+
+Q5. Find the highest salary.
+SELECT MAX(salary)
+FROM employees;
+
+Q6. Find the lowest salary.
+SELECT MIN(salary)
+FROM employees;
+
+Q7. Find the average age.
+SELECT AVG(age)
+FROM employees;
+
+Q8. Find the total salary of HR employees.
+SELECT SUM(salary)
+FROM employees
+WHERE department = 'HR';
+
+Q9. Count employees in the IT department.
+SELECT COUNT(*)
+FROM employees
+WHERE department = 'IT';
+
+Q10. Find the maximum age.
+SELECT MAX(age)
+FROM employees;
+
+Interview Questions (with Answers)
+1. What are aggregate functions?
+Answer:
+Aggregate functions perform calculations on multiple rows and return a single result.
+Examples: COUNT(), SUM(), AVG(), MIN(), MAX().
+
+2. What is the difference between COUNT(*) and COUNT(column)?
+Answer:
+COUNT(*) counts all rows.
+COUNT(column) counts only non-NULL values in that column.
+
+3. Does AVG() include NULL values?
+Answer:
+No. AVG() ignores NULL values.
+
+4. Which aggregate function finds the highest value?
+Answer:
+MAX()
+
+5. Which aggregate function finds the smallest value?
+Answer:
+MIN()
+
+6. Can aggregate functions be used with WHERE?
+Answer:
+Yes. WHERE filters rows first, and then the aggregate function is applied to the remaining rows.
+Example:
+SELECT SUM(salary)
+FROM employees
+WHERE department = 'IT';
+
+Day 11
+GROUP BY
+🎯 Today's Goal
+By the end of today, you'll understand:
+✅ What is GROUP BY
+✅ Why we use GROUP BY
+✅ One row per group
+✅ GROUP BY with COUNT()
+✅ GROUP BY with SUM()
+✅ GROUP BY with AVG()
+✅ GROUP BY with MIN() and MAX()
+✅ Common mistakes
+✅ SQLite vs MySQL vs SQL Server differences
+✅ Practice questions with answers
+✅ Interview questions with answers
+
+Database Compatibility
+Feature
+SQLite
+MySQL
+PostgreSQL
+SQL Server
+GROUP BY
+✅
+✅
+✅
+✅
+
+✅ No syntax differences. Everything you learn today works in SQLite, MySQL, PostgreSQL, and SQL Server.
+
+Our Sample Table
+SELECT * FROM employees;
+id
+name
+age
+department
+salary
+1
+Rahul
+25
+IT
+50000
+2
+Amit
+30
+HR
+45000
+3
+Neha
+28
+IT
+70000
+4
+Priya
+26
+Sales
+40000
+5
+Vikas
+35
+Finance
+90000
+6
+Rohit
+29
+HR
+55000
+
+
+What is GROUP BY?
+Suppose your manager asks:
+"How many employees are there in each department?"
+Without GROUP BY, COUNT(*) gives:
+SELECT COUNT(*)
+FROM employees;
+Output:
+COUNT(*)
+6
+
+But the manager wants department-wise counts.
+That's where GROUP BY comes in.
+Think of GROUP BY Like This
+Imagine six students in a classroom.
+Rahul  → IT
+Neha   → IT
+Amit   → HR
+Rohit  → HR
+Priya  → Sales
+Vikas  → Finance
+Now the teacher says:
+"Stand with students from your own department."
+Groups become:
+IT
+ Rahul
+ Neha
+
+HR
+ Amit
+ Rohit
+
+Sales
+ Priya
+
+Finance
+ Vikas
+SQL does exactly this.
+
+One Row Per Group
+This is the most important rule.
+After grouping, SQL returns one row for each unique group.
+For our table:
+Departments:
+IT
+HR
+Sales
+Finance
+So the result has 4 rows, not 6.
+
+Basic Syntax
+SELECT column_name,
+       aggregate_function(column_name)
+FROM table_name
+GROUP BY column_name;
+
+Example 1 – Count Employees in Each Department
+SELECT department,
+       COUNT(*) AS Total_Employees
+FROM employees
+GROUP BY department;
+Output
+department
+Total_Employees
+Finance
+1
+HR
+2
+IT
+2
+Sales
+1
+
+Explanation
+SQL first groups rows:
+IT
+ Rahul
+ Neha
+
+HR
+ Amit
+ Rohit
+
+Sales
+ Priya
+
+Finance
+ Vikas
+Then COUNT(*) counts rows inside each group.
+
+Example 2 – Total Salary in Each Department
+SELECT department,
+       SUM(salary) AS Total_Salary
+FROM employees
+GROUP BY department;
+Output
+department
+Total_Salary
+Finance
+90000
+HR
+100000
+IT
+120000
+Sales
+40000
+
+
+Example 3 – Average Salary in Each Department
+SELECT department,
+       AVG(salary) AS Average_Salary
+FROM employees
+GROUP BY department;
+Output
+department
+Average_Salary
+Finance
+90000
+HR
+50000
+IT
+60000
+Sales
+40000
+
+
+Example 4 – Highest Salary in Each Department
+SELECT department,
+       MAX(salary) AS Highest_Salary
+FROM employees
+GROUP BY department;
+Output
+department
+Highest_Salary
+Finance
+90000
+HR
+55000
+IT
+70000
+Sales
+40000
+
+
+Example 5 – Lowest Salary in Each Department
+SELECT department,
+       MIN(salary) AS Lowest_Salary
+FROM employees
+GROUP BY department;
+Output
+department
+Lowest_Salary
+Finance
+90000
+HR
+45000
+IT
+50000
+Sales
+40000
+
+
+GROUP BY on Another Column
+You are not limited to departments.
+Count employees by age.
+SELECT age,
+       COUNT(*) AS Total
+FROM employees
+GROUP BY age;
+Every unique age becomes one group.
+
+GROUP BY + WHERE
+WHERE filters rows before grouping.
+Example:
+Find the average salary of departments where employees earn at least ₹50,000.
+SELECT department,
+       AVG(salary) AS Average_Salary
+FROM employees
+WHERE salary >= 50000
+GROUP BY department;
+What Happens?
+Step 1 (WHERE):
+Remove employees with salary below ₹50,000.
+Remaining:
+Rahul
+Neha
+Rohit
+Vikas
+Step 2 (GROUP BY):
+IT
+ Rahul
+ Neha
+
+HR
+ Rohit
+
+Finance
+ Vikas
+Step 3 (AVG):
+Calculate the average for each remaining group.
+
+GROUP BY with Multiple Columns
+You can group by more than one column.
+Example:
+SELECT department,
+       age,
+       COUNT(*) AS Total
+FROM employees
+GROUP BY department, age;
+This creates a group for every unique combination of department + age.
+
+
+Practice Questions (with Answers)
+Q1. Count employees in each department.
+SELECT department,
+       COUNT(*) AS Total_Employees
+FROM employees
+GROUP BY department;
+
+Q2. Find the total salary of each department.
+SELECT department,
+       SUM(salary) AS Total_Salary
+FROM employees
+GROUP BY department;
+
+Q3. Find the average salary of each department.
+SELECT department,
+       AVG(salary) AS Average_Salary
+FROM employees
+GROUP BY department;
+
+Q4. Find the highest salary in each department.
+SELECT department,
+       MAX(salary) AS Highest_Salary
+FROM employees
+GROUP BY department;
+
+Q5. Find the lowest salary in each department.
+SELECT department,
+       MIN(salary) AS Lowest_Salary
+FROM employees
+GROUP BY department;
+
+Q6. Count employees for each age.
+SELECT age,
+       COUNT(*) AS Total
+FROM employees
+GROUP BY age;
+
+Q7. Find the average age of employees in each department.
+SELECT department,
+       AVG(age) AS Average_Age
+FROM employees
+GROUP BY department;
+
+Q8. Count employees whose salary is at least ₹50,000, grouped by department.
+SELECT department,
+       COUNT(*) AS Total
+FROM employees
+WHERE salary >= 50000
+GROUP BY department;
+
+Q9. Find the maximum age in each department.
+SELECT department,
+       MAX(age) AS Maximum_Age
+FROM employees
+GROUP BY department;
+
+Q10. Find the minimum age in each department.
+SELECT department,
+       MIN(age) AS Minimum_Age
+FROM employees
+GROUP BY department;
+
+Mini Challenge (with Answers)
+Q1. Find the total salary paid in each department where the total is based only on employees earning more than ₹45,000.
+SELECT department,
+       SUM(salary) AS Total_Salary
+FROM employees
+WHERE salary > 45000
+GROUP BY department;
+
+Q2. Find the average salary of departments where employees are older than 27.
+SELECT department,
+       AVG(salary) AS Average_Salary
+FROM employees
+WHERE age > 27
+GROUP BY department;
+
+Q3. Count employees in each department whose age is at least 28.
+SELECT department,
+       COUNT(*) AS Total
+FROM employees
+WHERE age >= 28
+GROUP BY department;
+
+Q4. Find the highest salary for each department.
+SELECT department,
+       MAX(salary) AS Highest_Salary
+FROM employees
+GROUP BY department;
+
+Q5. Find the lowest salary for each department.
+SELECT department,
+       MIN(salary) AS Lowest_Salary
+FROM employees
+GROUP BY department;
+
+Interview Questions (with Answers)
+1. What is GROUP BY?
+Answer:
+GROUP BY groups rows that have the same value in one or more columns and allows aggregate functions to calculate results for each group.
+
+2. Why do we use GROUP BY?
+Answer:
+To calculate summaries such as count, total, average, minimum, or maximum for each group, instead of for the whole table.
+
+3. Why does GROUP BY return one row per group?
+Answer:
+Because SQL combines all rows with the same grouping value into one group, then returns one summary row for that group.
+
+4. Can we use WHERE with GROUP BY?
+Answer:
+Yes.
+WHERE filters rows first, then GROUP BY groups the remaining rows.
+Example:
+SELECT department,
+       COUNT(*)
+FROM employees
+WHERE salary >= 50000
+GROUP BY department;
+
+5. Does GROUP BY sort the results?
+Answer:
+No.
+To sort the grouped results, use ORDER BY.
+
+6. Can you select a column that isn't in GROUP BY?
+Answer:
+Only if that column is inside an aggregate function (like COUNT(), SUM(), MAX(), etc.).
+For portability across databases and interview correctness, every selected column should either:
+be listed in the GROUP BY, or
+be wrapped in an aggregate function.
+
+
+Day 12
+ HAVING
+🎯 Today's Goal
+By the end of today, you'll understand:
+✅ What is HAVING
+✅ Why HAVING exists
+✅ Difference between WHERE and HAVING
+✅ HAVING with COUNT(), SUM(), AVG(), MIN(), MAX()
+✅ SQLite vs MySQL vs SQL Server differences
+✅ Practice questions with answers
+✅ Common mistakes
+✅ Interview questions with answers
+
+Database Compatibility
+Feature
+SQLite
+MySQL
+PostgreSQL
+SQL Server
+HAVING
+✅
+✅
+✅
+✅
+
+✅ Everything you learn today works in SQLite, MySQL, PostgreSQL, and SQL Server.
+
+Our Sample Table
+We'll continue using the same employees table.
+id
+name
+age
+department
+salary
+1
+Rahul
+25
+IT
+50000
+2
+Amit
+30
+HR
+45000
+3
+Neha
+28
+IT
+70000
+4
+Priya
+26
+Sales
+40000
+5
+Vikas
+35
+Finance
+90000
+6
+Rohit
+29
+HR
+55000
+
+
+First, Let's Recall GROUP BY
+Suppose you write:
+SELECT department, COUNT(*)
+FROM employees
+GROUP BY department;
+Output:
+department
+COUNT(*)
+Finance
+1
+HR
+2
+IT
+2
+Sales
+1
+
+Now imagine your manager says:
+"Show only the departments that have at least 2 employees."
+Can WHERE do that?
+
+Wrong Way ❌
+Many beginners try:
+SELECT department, COUNT(*)
+FROM employees
+WHERE COUNT(*) >= 2
+GROUP BY department;
+SQLite returns an error similar to:
+misuse of aggregate: COUNT()
+
+Why?
+Remember the SQL execution order.
+SQL roughly processes queries like this:
+FROM
+WHERE
+GROUP BY
+Aggregate functions (COUNT, SUM, AVG, ...)
+HAVING
+SELECT
+ORDER BY
+Notice:
+👉 WHERE runs before COUNT() is calculated.
+At the time WHERE executes, SQL does not know the result of COUNT(*).
+
+That's Why HAVING Exists
+HAVING filters groups, not individual rows.
+Correct query:
+SELECT department,
+       COUNT(*) AS Total_Employees
+FROM employees
+GROUP BY department
+HAVING COUNT(*) >= 2;
+Output:
+department
+Total_Employees
+HR
+2
+IT
+2
+
+
+Think of It Like This
+Imagine a classroom.
+Students:
+IT:
+Rahul
+Neha
+
+HR:
+Amit
+Rohit
+
+Sales:
+Priya
+
+Finance:
+Vikas
+GROUP BY creates the groups.
+Then HAVING says:
+"Keep only groups that satisfy my condition."
+Since only IT and HR have 2 employees, Sales and Finance are removed.
+
+WHERE vs HAVING
+This is one of the most asked interview questions.
+WHERE
+HAVING
+Filters rows
+Filters groups
+Runs before GROUP BY
+Runs after GROUP BY
+Cannot use aggregate functions like COUNT()
+Can use aggregate functions
+Used on individual records
+Used on grouped results
+
+
+Example 1 – WHERE
+Find employees earning more than ₹50,000.
+SELECT *
+FROM employees
+WHERE salary > 50000;
+Output:
+name
+salary
+Neha
+70000
+Rohit
+55000
+Vikas
+90000
+
+WHERE removes rows before grouping.
+
+Example 2 – HAVING
+Find departments whose average salary is greater than ₹55,000.
+SELECT department,
+       AVG(salary) AS Average_Salary
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 55000;
+Output:
+department
+Average_Salary
+Finance
+90000
+IT
+60000
+
+
+Example 3 – WHERE + HAVING Together
+Find departments where:
+employees earn at least ₹45,000
+average salary is greater than ₹55,000
+SELECT department,
+       AVG(salary) AS Average_Salary
+FROM employees
+WHERE salary >= 45000
+GROUP BY department
+HAVING AVG(salary) > 55000;
+Step 1 (WHERE)
+Remove Priya (₹40,000).
+Remaining:
+name
+department
+salary
+Rahul
+IT
+50000
+Amit
+HR
+45000
+Neha
+IT
+70000
+Vikas
+Finance
+90000
+Rohit
+HR
+55000
+
+Step 2 (GROUP BY)
+Groups:
+IT
+HR
+Finance
+Step 3 (AVG)
+IT → 60,000
+HR → 50,000
+Finance → 90,000
+Step 4 (HAVING)
+Keep only averages above ₹55,000.
+Output:
+department
+Average_Salary
+Finance
+90000
+IT
+60000
+
+
+HAVING with COUNT()
+Departments having at least 2 employees.
+SELECT department,
+       COUNT(*) AS Total
+FROM employees
+GROUP BY department
+HAVING COUNT(*) >= 2;
+
+HAVING with SUM()
+Departments whose total salary exceeds ₹100,000.
+SELECT department,
+       SUM(salary) AS Total_Salary
+FROM employees
+GROUP BY department
+HAVING SUM(salary) > 100000;
+Output:
+department
+Total_Salary
+IT
+120000
+
+
+HAVING with MIN()
+Departments where the lowest salary is at least ₹45,000.
+SELECT department,
+       MIN(salary) AS Lowest_Salary
+FROM employees
+GROUP BY department
+HAVING MIN(salary) >= 45000;
+Output:
+department
+Lowest_Salary
+Finance
+90000
+HR
+45000
+IT
+50000
+
+
+HAVING with MAX()
+Departments whose highest salary is above ₹60,000.
+SELECT department,
+       MAX(salary) AS Highest_Salary
+FROM employees
+GROUP BY department
+HAVING MAX(salary) > 60000;
+Output:
+department
+Highest_Salary
+Finance
+90000
+IT
+70000
+
+
+Practice Questions (with Answers)
+Q1. Find departments with at least 2 employees.
+SELECT department,
+       COUNT(*) AS Total_Employees
+FROM employees
+GROUP BY department
+HAVING COUNT(*) >= 2;
+
+Q2. Find departments whose average salary is greater than ₹50,000.
+SELECT department,
+       AVG(salary) AS Average_Salary
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 50000;
+
+Q3. Find departments whose total salary is greater than ₹90,000.
+SELECT department,
+       SUM(salary) AS Total_Salary
+FROM employees
+GROUP BY department
+HAVING SUM(salary) > 90000;
+
+Q4. Find departments whose highest salary is above ₹60,000.
+SELECT department,
+       MAX(salary) AS Highest_Salary
+FROM employees
+GROUP BY department
+HAVING MAX(salary) > 60000;
+
+Q5. Find departments whose lowest salary is at least ₹45,000.
+SELECT department,
+       MIN(salary) AS Lowest_Salary
+FROM employees
+GROUP BY department
+HAVING MIN(salary) >= 45000;
+
+Q6. Find departments having exactly one employee.
+SELECT department,
+       COUNT(*) AS Total
+FROM employees
+GROUP BY department
+HAVING COUNT(*) = 1;
+
+Q7. Find departments where the average age is greater than 28.
+SELECT department,
+       AVG(age) AS Average_Age
+FROM employees
+GROUP BY department
+HAVING AVG(age) > 28;
+
+Q8. Find departments whose total salary is at least ₹120,000.
+SELECT department,
+       SUM(salary) AS Total_Salary
+FROM employees
+GROUP BY department
+HAVING SUM(salary) >= 120000;
+
+Q9. Count employees in each department and show only departments with more than one employee.
+SELECT department,
+       COUNT(*) AS Total
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 1;
+
+Q10. Find departments where the maximum age is at least 30.
+SELECT department,
+       MAX(age) AS Maximum_Age
+FROM employees
+GROUP BY department
+HAVING MAX(age) >= 30;
+
+Mini Challenge (with Answers)
+Q1. Find departments with more than one employee and an average salary greater than ₹55,000.
+SELECT department,
+       COUNT(*) AS Total_Employees,
+       AVG(salary) AS Average_Salary
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 1
+   AND AVG(salary) > 55000;
+
+Q2. Find departments whose total salary is greater than ₹100,000.
+SELECT department,
+       SUM(salary) AS Total_Salary
+FROM employees
+GROUP BY department
+HAVING SUM(salary) > 100000;
+
+Q3. Find departments whose minimum salary is at least ₹45,000.
+SELECT department,
+       MIN(salary) AS Minimum_Salary
+FROM employees
+GROUP BY department
+HAVING MIN(salary) >= 45000;
+
+Q4. Find departments with exactly two employees.
+SELECT department,
+       COUNT(*) AS Total
+FROM employees
+GROUP BY department
+HAVING COUNT(*) = 2;
+
+Q5. Find departments whose highest salary is at least ₹70,000.
+SELECT department,
+       MAX(salary) AS Highest_Salary
+FROM employees
+GROUP BY department
+HAVING MAX(salary) >= 70000;
+
+
+
+Day 13
+ String Functions
+🎯 Today's Goal
+By the end of today, you'll understand:
+✅ UPPER()
+✅ LOWER()
+✅ LENGTH()
+✅ SUBSTRING() / SUBSTR()
+✅ CONCAT()
+✅ TRIM()
+✅ SQLite vs MySQL vs SQL Server differences
+✅ Practice Questions
+✅ Interview Questions
+✅ Common Mistakes
+
+🔥 Database Compatibility (Very Important)
+Some string functions are different in SQLite.
+Function
+SQLite
+MySQL
+PostgreSQL
+SQL Server
+UPPER()
+✅
+✅
+✅
+✅
+LOWER()
+✅
+✅
+✅
+✅
+LENGTH()
+✅
+✅
+✅
+❌ (LEN())
+SUBSTRING()
+❌ (Use SUBSTR())
+✅
+✅
+✅
+SUBSTR()
+✅
+✅
+✅
+❌
+CONCAT()
+❌ (Newer SQLite versions support it, but prefer `
+
+
+`)
+✅
+TRIM()
+✅
+✅
+✅
+✅
+
+
+⭐ Interview Tip
+Since you're practicing in SQLite, remember these differences:
+If using SQLite
+Use
+Extract characters
+SUBSTR()
+Join strings
+`
+Find length
+LENGTH()
+
+In interviews, if they ask general SQL, you can answer with SUBSTRING() and CONCAT(). If they specifically mention SQLite, use SUBSTR() and ||.
+
+Sample Table
+Let's create a new table.
+CREATE TABLE employees_string (
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    department TEXT
+);
+Insert data.
+INSERT INTO employees_string VALUES
+(1,' Rahul ','IT'),
+(2,'Amit','HR'),
+(3,'Neha','Finance'),
+(4,'Priya','Sales'),
+(5,'Rohit','IT');
+Check the table.
+SELECT * FROM employees_string;
+id
+name
+department
+1
+Rahul
+IT
+2
+Amit
+HR
+3
+Neha
+Finance
+4
+Priya
+Sales
+5
+Rohit
+IT
+
+Notice Rahul has spaces before and after the name.
+
+1. UPPER()
+What is UPPER()?
+Converts text to uppercase.
+
+Syntax
+SELECT UPPER(column_name)
+FROM table_name;
+
+Example
+SELECT
+name,
+UPPER(name) AS Upper_Name
+FROM employees_string;
+Output
+name
+Upper_Name
+Rahul
+RAHUL
+Amit
+AMIT
+Neha
+NEHA
+
+
+Real-Life Use
+Imagine all names should appear in capital letters in a report.
+rahul
+
+↓
+
+RAHUL
+
+2. LOWER()
+Converts text to lowercase.
+
+Example
+SELECT
+name,
+LOWER(name) AS Lower_Name
+FROM employees_string;
+Output
+name
+Lower_Name
+Rahul
+rahul
+Amit
+amit
+
+
+Real-Life Use
+Emails are often stored in lowercase.
+Kaushal@Gmail.Com
+
+↓
+
+kaushal@gmail.com
+
+3. LENGTH()
+Returns the number of characters.
+
+SQLite
+SELECT
+name,
+LENGTH(name)
+FROM employees_string;
+Output
+name
+Length
+Rahul
+7
+Amit
+4
+Neha
+4
+
+Why is Rahul's length 7?
+Because spaces are counted.
+Rahul
+^     ^
+2 spaces
+
+SQL Server Difference
+SQLite
+LENGTH(name)
+SQL Server
+LEN(name)
+⭐ Interview Question
+What is the equivalent of LENGTH() in SQL Server?
+Answer:
+LEN()
+
+4. SUBSTRING()
+This is the first important database difference.
+
+SQLite
+Uses
+SUBSTR()
+
+MySQL
+Uses
+SUBSTRING()
+
+PostgreSQL
+Uses both
+SUBSTRING()
+and
+SUBSTR()
+
+SQLite Syntax
+SUBSTR(text,start,length)
+
+Example
+SELECT
+name,
+SUBSTR(name,1,3)
+FROM employees_string;
+Output
+name
+Result
+Rahul
+Ra
+Amit
+Ami
+Neha
+Neh
+
+Notice Rahul starts with a space. That's why the output isn't what you expect.
+Let's fix it later using TRIM().
+
+Another Example
+Get the last two characters.
+SELECT
+name,
+SUBSTR(name,-2)
+FROM employees_string;
+Output
+ul
+it
+ha
+ya
+it
+SQLite supports negative indexes, which is very handy.
+
+5. CONCAT()
+Used to join strings.
+
+MySQL
+SELECT CONCAT(name,' - ',department)
+FROM employees_string;
+
+SQLite
+The preferred way is:
+SELECT
+name || ' - ' || department AS Employee_Details
+FROM employees_string;
+Output
+Rahul - IT
+
+Amit - HR
+
+Interview Tip
+If you're in a SQLite interview, use:
+||
+If you're in MySQL, PostgreSQL, or SQL Server interviews, CONCAT() is widely accepted (though PostgreSQL also supports ||).
+
+6. TRIM()
+Removes spaces from the beginning and end of a string.
+
+Example
+Rahul currently is
+Rahul
+Run:
+SELECT
+name,
+TRIM(name)
+FROM employees_string;
+Output
+Before
+After
+Rahul
+Rahul
+
+
+Now combine TRIM() with LENGTH().
+SELECT
+name,
+LENGTH(name),
+LENGTH(TRIM(name))
+FROM employees_string;
+Output
+Name
+Before
+After
+Rahul
+7
+5
+
+
+Combining Functions
+SQL lets you combine functions.
+Example
+SELECT
+UPPER(TRIM(name))
+FROM employees_string;
+Output
+RAHUL
+
+AMIT
+
+NEHA
+
+Another Example
+SELECT
+SUBSTR(TRIM(name),1,2)
+FROM employees_string;
+Output
+Ra
+
+Am
+
+Ne
+
+Practice Questions (with Answers)
+Q1. Display all names in uppercase.
+SELECT UPPER(name)
+FROM employees_string;
+
+Q2. Display all names in lowercase.
+SELECT LOWER(name)
+FROM employees_string;
+
+Q3. Display the length of every name.
+SELECT
+name,
+LENGTH(name)
+FROM employees_string;
+
+Q4. Display the first three letters of every name.
+SQLite
+SELECT
+name,
+SUBSTR(name,1,3)
+FROM employees_string;
+
+Q5. Display employee name and department together.
+SQLite
+SELECT
+TRIM(name) || ' - ' || department
+FROM employees_string;
+
+Q6. Remove extra spaces from names.
+SELECT
+TRIM(name)
+FROM employees_string;
+
+Q7. Display the last two characters of each name.
+SELECT
+name,
+SUBSTR(TRIM(name),-2)
+FROM employees_string;
+
+Q8. Convert department names to lowercase.
+SELECT
+LOWER(department)
+FROM employees_string;
+
+Q9. Display the length of names after removing spaces.
+SELECT
+name,
+LENGTH(TRIM(name))
+FROM employees_string;
+
+Q10. Display the first letter of each department.
+SELECT
+department,
+SUBSTR(department,1,1)
+FROM employees_string;
+
+Mini Challenge (with Answers)
+Q1. Display names in uppercase without extra spaces.
+SELECT
+UPPER(TRIM(name))
+FROM employees_string;
+
+Q2. Display the first four letters of every department.
+SELECT
+department,
+SUBSTR(department,1,4)
+FROM employees_string;
+
+Q3. Display employee details as:
+Rahul works in IT
+SQLite
+SELECT
+TRIM(name) || ' works in ' || department AS Employee_Details
+FROM employees_string;
+
+Q4. Display the last three letters of every name.
+SELECT
+TRIM(name),
+SUBSTR(TRIM(name),-3)
+FROM employees_string;
+
+Q5. Display the total number of characters in each department.
+SELECT
+department,
+LENGTH(department)
+FROM employees_string;
+Interview Questions (with Answers)
+1. What does UPPER() do?
+Answer:
+Converts a string to uppercase.
+
+2. What does LOWER() do?
+Answer:
+Converts a string to lowercase.
+
+3. What is the difference between LENGTH() and LEN()?
+Answer:
+LENGTH() → SQLite, MySQL, PostgreSQL
+LEN() → SQL Server
+
+4. What is the difference between SUBSTR() and SUBSTRING()?
+Answer:
+SQLite mainly uses SUBSTR().
+MySQL, PostgreSQL, and SQL Server use SUBSTRING() (PostgreSQL also supports SUBSTR()).
+
+5. What does TRIM() do?
+Answer:
+Removes leading and trailing spaces from a string.
+
+6. How do you concatenate strings in SQLite?
+Answer:
+Use the || operator.
+Example:
+SELECT name || ' - ' || department
+FROM employees_string;
+
+
+
+
+
+
+Day 14
+ Date Functions
+🎯 Today's Goal
+By the end of today, you'll understand:
+✅ Current Date
+✅ Current Date & Time
+✅ DATEADD() (or SQLite equivalent)
+✅ DATEDIFF() (or SQLite equivalent)
+✅ EXTRACT()
+✅ STRFTIME() (SQLite)
+✅ DATE(), TIME(), DATETIME()
+✅ SQLite vs MySQL vs PostgreSQL vs SQL Server differences
+✅ Practice Questions
+✅ Interview Questions
+✅ Common Mistakes
+
+⭐ Very Important
+This is the first topic where databases are significantly different.
+So we'll learn:
+SQLite (your VS Code practice)
+General SQL (MySQL/PostgreSQL/SQL Server)
+I'll always show both.
+
+Database Compatibility
+Task
+SQLite
+MySQL
+PostgreSQL
+SQL Server
+Current Date
+DATE('now')
+CURRENT_DATE
+CURRENT_DATE
+CAST(GETDATE() AS DATE)
+Current Time
+TIME('now')
+CURRENT_TIME
+CURRENT_TIME
+CAST(GETDATE() AS TIME)
+Current DateTime
+DATETIME('now')
+NOW()
+NOW()
+GETDATE()
+Add Days
+DATE(...,'+5 days')
+DATE_ADD()
++ INTERVAL
+DATEADD()
+Difference Between Dates
+JULIANDAY()
+DATEDIFF()
+Date subtraction
+DATEDIFF()
+Extract Year/Month
+STRFTIME()
+EXTRACT()
+EXTRACT()
+YEAR(), MONTH()
+
+
+Sample Table
+Let's create a table.
+CREATE TABLE employees_date(
+    id INTEGER PRIMARY KEY,
+    name TEXT,
+    joining_date TEXT
+);
+Insert data.
+INSERT INTO employees_date VALUES
+(1,'Rahul','2022-01-15'),
+(2,'Amit','2021-08-10'),
+(3,'Neha','2023-03-20'),
+(4,'Priya','2020-12-05'),
+(5,'Vikas','2024-06-01');
+View data
+SELECT * FROM employees_date;
+id
+name
+joining_date
+1
+Rahul
+2022-01-15
+2
+Amit
+2021-08-10
+3
+Neha
+2023-03-20
+4
+Priya
+2020-12-05
+5
+Vikas
+2024-06-01
+
+
+1️⃣ Current Date
+SQLite
+SELECT DATE('now');
+Example Output
+2026-07-31
+
+MySQL/PostgreSQL
+SELECT CURRENT_DATE;
+
+SQL Server
+SELECT CAST(GETDATE() AS DATE);
+
+2️⃣ Current Time
+SQLite
+SELECT TIME('now');
+Output
+18:40:10
+SQLite returns UTC by default.
+To get your local system time:
+SELECT TIME('now','localtime');
+
+3️⃣ Current Date & Time
+SQLite
+SELECT DATETIME('now');
+or
+SELECT DATETIME('now','localtime');
+Output
+2026-07-31 23:58:20
+
+MySQL
+SELECT NOW();
+
+SQL Server
+SELECT GETDATE();
+
+4️⃣ DATEADD()
+SQLite does not have DATEADD().
+Instead use modifiers.
+Add 10 days.
+SQLite
+SELECT DATE('2024-01-10','+10 days');
+Output
+2024-01-20
+
+Subtract 5 days
+SELECT DATE('2024-01-10','-5 days');
+Output
+2024-01-05
+
+Add 2 months
+SELECT DATE('2024-01-10','+2 months');
+Output
+2024-03-10
+
+Add 1 year
+SELECT DATE('2024-01-10','+1 year');
+Output
+2025-01-10
+
+SQL Server
+SELECT DATEADD(day,10,'2024-01-10');
+
+MySQL
+SELECT DATE_ADD('2024-01-10',INTERVAL 10 DAY);
+
+⭐ Interview Tip
+If the interviewer asks:
+How do you add 30 days?
+Answer according to the database.
+SQLite
+DATE(date,'+30 days')
+SQL Server
+DATEADD(day,30,date)
+MySQL
+DATE_ADD(date,INTERVAL 30 DAY)
+
+5️⃣ DATEDIFF()
+SQLite has no DATEDIFF().
+Instead use
+JULIANDAY()
+Difference between two dates.
+SELECT JULIANDAY('2024-01-20')
+-
+JULIANDAY('2024-01-10');
+Output
+10
+Meaning
+10 days
+
+SQL Server
+SELECT DATEDIFF(day,'2024-01-10','2024-01-20');
+
+MySQL
+SELECT DATEDIFF('2024-01-20','2024-01-10');
+
+Find Days Since Joining
+SQLite
+SELECT
+name,
+ROUND(JULIANDAY('now')-JULIANDAY(joining_date)) AS Days_Worked
+FROM employees_date;
+This calculates how many days each employee has worked.
+
+6️⃣ EXTRACT()
+SQLite doesn't support EXTRACT().
+Instead use
+STRFTIME()
+
+Extract Year
+SQLite
+SELECT
+name,
+STRFTIME('%Y',joining_date)
+FROM employees_date;
+Output
+name
+Year
+Rahul
+2022
+Amit
+2021
+
+
+Extract Month
+SELECT
+name,
+STRFTIME('%m',joining_date)
+FROM employees_date;
+Output
+01
+08
+03
+
+Extract Day
+SELECT
+name,
+STRFTIME('%d',joining_date)
+FROM employees_date;
+
+MySQL/PostgreSQL
+SELECT EXTRACT(YEAR FROM joining_date);
+
+STRFTIME()
+This is SQLite's most powerful date function.
+Common formats
+Format
+Meaning
+%Y
+Year
+%m
+Month
+%d
+Day
+%H
+Hour
+%M
+Minute
+%S
+Second
+
+
+Example
+SELECT STRFTIME('%Y-%m','now');
+Output
+2026-07
+
+Current Year
+SELECT STRFTIME('%Y','now');
+Output
+2026
+
+Current Month
+SELECT STRFTIME('%m','now');
+
+Current Day
+SELECT STRFTIME('%d','now');
+
+Practice Questions (with Answers)
+Q1 Display current date.
+SELECT DATE('now');
+
+Q2 Display current date and time.
+SELECT DATETIME('now','localtime');
+
+Q3 Add 15 days to today's date.
+SELECT DATE('now','+15 days');
+
+Q4 Subtract 30 days.
+SELECT DATE('now','-30 days');
+
+Q5 Display joining year.
+SELECT
+name,
+STRFTIME('%Y',joining_date)
+FROM employees_date;
+
+Q6 Display joining month.
+SELECT
+name,
+STRFTIME('%m',joining_date)
+FROM employees_date;
+
+Q7 Display joining day.
+SELECT
+name,
+STRFTIME('%d',joining_date)
+FROM employees_date;
+
+Q8 Find days worked.
+SELECT
+name,
+ROUND(JULIANDAY('now')-JULIANDAY(joining_date))
+AS Days_Worked
+FROM employees_date;
+
+Q9 Add one year to joining date.
+SELECT
+name,
+DATE(joining_date,'+1 year')
+FROM employees_date;
+
+Q10 Add three months.
+SELECT
+name,
+DATE(joining_date,'+3 months')
+FROM employees_date;
+
+Mini Challenge (with Answers)
+Q1 Find employees who joined in 2022.
+SELECT *
+FROM employees_date
+WHERE STRFTIME('%Y',joining_date)='2022';
+
+Q2 Find employees who joined in January.
+SELECT *
+FROM employees_date
+WHERE STRFTIME('%m',joining_date)='01';
+
+Q3 Show current year.
+SELECT STRFTIME('%Y','now');
+
+Q4 Add 100 days to every joining date.
+SELECT
+name,
+DATE(joining_date,'+100 days')
+FROM employees_date;
+
+Q5 Find employees working for more than 1000 days.
+SELECT
+name,
+ROUND(JULIANDAY('now')-JULIANDAY(joining_date))
+AS Days_Worked
+FROM employees_date
+WHERE JULIANDAY('now')-JULIANDAY(joining_date) > 1000;
+
+
+
+
+
+
+Interview Questions (with Answers)
+1. How do you get the current date in SQLite?
+Answer
+SELECT DATE('now');
+
+2. How do you get the current date and time?
+Answer
+SELECT DATETIME('now','localtime');
+
+3. How do you add 30 days in SQLite?
+Answer
+DATE(date_column,'+30 days')
+
+4. How do you calculate the difference between two dates in SQLite?
+Answer
+Using JULIANDAY():
+SELECT JULIANDAY(end_date) - JULIANDAY(start_date);
+
+5. How do you extract the year from a date in SQLite?
+Answer
+SELECT STRFTIME('%Y', joining_date);
+
+6. What is the SQLite equivalent of EXTRACT()?
+Answer
+STRFTIME().
+
+
+
+-- Current date
+SELECT DATE('now');
+
+-- Current date and time
+SELECT DATETIME('now','localtime');
+
+-- Add days
+SELECT DATE('2024-01-01','+10 days');
+
+-- Subtract days
+SELECT DATE('2024-01-01','-10 days');
+
+-- Difference in days
+SELECT JULIANDAY('2024-01-20') - JULIANDAY('2024-01-10');
+
+-- Extract year
+SELECT STRFTIME('%Y', joining_date);
+
+-- Extract month
+SELECT STRFTIME('%m', joining_date);
+
+-- Extract day
+SELECT STRFTIME('%d', joining_date);
+
+
+📅 Day 15: INNER JOIN
+🎯 Today's Goal
+By the end of today, you'll understand:
+✅ Why JOIN is needed
+✅ Primary Key & Foreign Key
+✅ What is INNER JOIN
+✅ How matching works
+✅ INNER JOIN syntax
+✅ SQLite vs MySQL vs SQL Server
+✅ Real-world examples
+✅ 10 Practice Questions (with answers)
+✅ 5 Mini Challenges (with answers)
+✅ Interview Questions (with answers)
+
+Database Compatibility
+Feature
+SQLite
+MySQL
+PostgreSQL
+SQL Server
+INNER JOIN
+✅
+✅
+✅
+✅
+
+✅ Good news: The syntax is the same in all databases.
+
+First Question
+Imagine you have this table.
+Employees Table
+emp_id
+name
+department_id
+1
+Rahul
+101
+2
+Amit
+102
+3
+Neha
+101
+4
+Priya
+103
+
+
+Departments Table
+department_id
+department_name
+101
+IT
+102
+HR
+103
+Sales
+
+
+Suppose your manager asks:
+Show employee name and department name.
+Can you get the department name from the Employees table?
+❌ No.
+Employees table only has:
+101
+102
+103
+It does not have:
+IT
+HR
+Sales
+Those are in another table.
+👉 That's why we need JOIN.
+
+Real-Life Example
+Imagine a school.
+Student Table
+Student_ID
+Name
+Class_ID
+1
+Rahul
+1
+2
+Neha
+2
+
+
+Class Table
+Class_ID
+Class_Name
+1
+10th
+2
+11th
+
+If someone asks:
+Rahul studies in which class?
+The Student table only has:
+Class_ID = 1
+To know that 1 = 10th, you need to combine both tables.
+That combination is called a JOIN.
+
+What is a Primary Key?
+A Primary Key is a column whose value is unique and cannot be NULL.
+Example:
+CREATE TABLE departments (
+    department_id INTEGER PRIMARY KEY,
+    department_name TEXT
+);
+Example data:
+department_id
+department_name
+101
+IT
+102
+HR
+103
+Sales
+
+Notice:
+101 appears only once
+102 appears only once
+103 appears only once
+✅ This is a Primary Key.
+
+What is a Foreign Key?
+A Foreign Key is a column that refers to the Primary Key of another table.
+Employees table:
+emp_id
+name
+department_id
+1
+Rahul
+101
+2
+Amit
+102
+
+Here,
+department_id
+is a Foreign Key because it points to the Departments table.
+Relationship:
+Departments
+department_id (PK)
+
+↓
+
+Employees
+department_id (FK)
+
+Let's Create Tables in SQLite
+Departments Table
+CREATE TABLE departments (
+    department_id INTEGER PRIMARY KEY,
+    department_name TEXT
+);
+Insert data:
+INSERT INTO departments VALUES
+(101,'IT'),
+(102,'HR'),
+(103,'Sales'),
+(104,'Finance');
+
+Employees Table
+CREATE TABLE employees_join (
+    emp_id INTEGER PRIMARY KEY,
+    name TEXT,
+    age INTEGER,
+    salary INTEGER,
+    department_id INTEGER
+);
+Insert data:
+INSERT INTO employees_join VALUES
+(1,'Rahul',25,50000,101),
+(2,'Amit',30,45000,102),
+(3,'Neha',28,70000,101),
+(4,'Priya',26,40000,103),
+(5,'Vikas',35,90000,104),
+(6,'Rohit',29,55000,102);
+
+What is INNER JOIN?
+An INNER JOIN returns only the rows where there is a matching value in both tables.
+Think of it like this:
+Employees                    Departments
+
+Rahul ----101----------> IT
+Amit  ----102----------> HR
+Neha  ----101----------> IT
+Priya ----103----------> Sales
+Vikas ----104----------> Finance
+Rohit ----102----------> HR
+SQL matches:
+101 ↔ 101
+102 ↔ 102
+103 ↔ 103
+104 ↔ 104
+
+INNER JOIN Syntax
+SELECT columns
+FROM table1
+INNER JOIN table2
+ON table1.column = table2.column;
+
+First INNER JOIN
+SELECT
+e.name,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
+Output
+name
+department_name
+Rahul
+IT
+Amit
+HR
+Neha
+IT
+Priya
+Sales
+Vikas
+Finance
+Rohit
+HR
+
+
+Understanding ON
+This line:
+ON e.department_id = d.department_id
+means:
+Compare
+
+Employees.department_id
+
+with
+
+Departments.department_id
+If equal:
+101 = 101 ✅
+
+Join them.
+
+Why Use Aliases?
+Without aliases:
+SELECT employees_join.name,
+departments.department_name
+FROM employees_join
+INNER JOIN departments
+ON employees_join.department_id =
+departments.department_id;
+Works, but it's long.
+Instead:
+employees_join → e
+
+departments → d
+Then:
+SELECT
+e.name,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
+Cleaner and easier to read.
+
+Example 2
+Show employee name, salary, and department.
+SELECT
+e.name,
+e.salary,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
+
+Example 3
+Employees working in IT.
+SELECT
+e.name,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id = d.department_id
+WHERE d.department_name='IT';
+Output
+name
+department_name
+Rahul
+IT
+Neha
+IT
+
+
+Example 4
+Employees earning more than ₹50,000.
+SELECT
+e.name,
+e.salary,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+WHERE e.salary > 50000;
+
+Example 5
+Sort by salary.
+SELECT
+e.name,
+e.salary,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+ORDER BY e.salary DESC;
+
+Practice Questions (with Answers)
+Q1. Display employee name and department name.
+SELECT
+e.name,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
+
+Q2. Display employee name and salary.
+SELECT
+name,
+salary
+FROM employees_join;
+
+Q3. Display employee name, salary, and department.
+SELECT
+e.name,
+e.salary,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
+
+Q4. Display only IT employees.
+SELECT
+e.name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+WHERE d.department_name='IT';
+
+Q5. Display employees whose salary is greater than ₹50,000.
+SELECT
+e.name,
+e.salary,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+WHERE e.salary > 50000;
+
+Q6. Display all employees sorted by salary.
+SELECT
+e.name,
+e.salary,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+ORDER BY e.salary DESC;
+
+Q7. Count employees in each department.
+SELECT
+d.department_name,
+COUNT(*) AS Total_Employees
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+GROUP BY d.department_name;
+
+Q8. Find the average salary of each department.
+SELECT
+d.department_name,
+AVG(e.salary) AS Average_Salary
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+GROUP BY d.department_name;
+
+Q9. Find the highest salary in each department.
+SELECT
+d.department_name,
+MAX(e.salary) AS Highest_Salary
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+GROUP BY d.department_name;
+
+Q10. Find departments having more than one employee.
+SELECT
+d.department_name,
+COUNT(*) AS Total_Employees
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+GROUP BY d.department_name
+HAVING COUNT(*) > 1;
+
+Mini Challenge (with Answers)
+Q1. Show employee name and age along with department.
+SELECT
+e.name,
+e.age,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id;
+
+Q2. Show employees in HR whose salary is greater than ₹45,000.
+SELECT
+e.name,
+e.salary
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+WHERE d.department_name='HR'
+AND e.salary > 45000;
+
+Q3. Show the department with the highest average salary.
+SELECT
+d.department_name,
+AVG(e.salary) AS Average_Salary
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+GROUP BY d.department_name
+ORDER BY Average_Salary DESC
+LIMIT 1;
+
+Q4. Count employees in each department and sort by count (highest first).
+SELECT
+d.department_name,
+COUNT(*) AS Total_Employees
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+GROUP BY d.department_name
+ORDER BY Total_Employees DESC;
+
+Q5. Find departments where the average salary is greater than ₹60,000.
+SELECT
+d.department_name,
+AVG(e.salary) AS Average_Salary
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id
+GROUP BY d.department_name
+HAVING AVG(e.salary) > 60000;
+
+
+Interview Questions (with Answers)
+1. What is a JOIN?
+Answer:
+A JOIN combines rows from two or more tables using a related column.
+
+2. What is an INNER JOIN?
+Answer:
+An INNER JOIN returns only the rows where matching values exist in both tables.
+
+3. Why do we use INNER JOIN?
+Answer:
+To retrieve related data stored across multiple tables, such as employee details and department names.
+
+4. What is the difference between a Primary Key and a Foreign Key?
+Answer:
+Primary Key: Uniquely identifies each row in a table.
+Foreign Key: References the Primary Key of another table to create a relationship.
+
+5. What happens if there is no matching row in an INNER JOIN?
+Answer:
+That row is not included in the result.
+
+Quick Cheat Sheet
+-- Basic INNER JOIN
+SELECT e.name, d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
+
+-- INNER JOIN with WHERE
+SELECT e.name, d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id = d.department_id
+WHERE d.department_name = 'IT';
+
+-- INNER JOIN + GROUP BY
+SELECT d.department_name, COUNT(*)
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id = d.department_id
+GROUP BY d.department_name;
+
+-- INNER JOIN + HAVING
+SELECT d.department_name, COUNT(*)
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id = d.department_id
+GROUP BY d.department_name
+HAVING COUNT(*) > 1;
+
+Day 16
+ LEFT JOIN
+🎯 Today's Goal
+By the end of today, you'll understand:
+✅ What is LEFT JOIN
+✅ Difference between INNER JOIN and LEFT JOIN
+✅ How LEFT JOIN works
+✅ Why NULL values appear
+✅ Finding unmatched records
+✅ SQLite vs MySQL vs SQL Server
+✅ Practice Questions (with answers)
+✅ Interview Questions (with answers)
+
+Database Compatibility
+Feature
+SQLite
+MySQL
+PostgreSQL
+SQL Server
+LEFT JOIN
+✅
+✅
+✅
+✅
+
+The syntax is exactly the same in all major databases.
+
+First, Let's Modify Our Data
+To understand LEFT JOIN, we need some rows that don't have a match.
+Departments Table
+department_id
+department_name
+101
+IT
+102
+HR
+103
+Sales
+104
+Finance
+105
+Marketing
+
+Notice:
+👉 Marketing has no employees.
+
+Employees Table
+emp_id
+name
+salary
+department_id
+1
+Rahul
+50000
+101
+2
+Amit
+45000
+102
+3
+Neha
+70000
+101
+4
+Priya
+40000
+103
+5
+Vikas
+90000
+104
+6
+Rohit
+55000
+102
+7
+Karan
+60000
+999
+
+Notice:
+👉 Employee Karan belongs to department 999, but department 999 does not exist.
+Run these in SQLite:
+INSERT INTO departments VALUES
+(105,'Marketing');
+
+INSERT INTO employees_join VALUES
+(7,'Karan',27,60000,999);
+
+What is LEFT JOIN?
+A LEFT JOIN returns:
+✅ All rows from the left table
+✅ Matching rows from the right table
+✅ If there is no match, SQL returns NULL for the right table columns
+
+Visual Representation
+Suppose we write:
+FROM employees_join e
+LEFT JOIN departments d
+The left table is:
+employees_join
+The right table is:
+departments
+SQL says:
+"Return ALL employees."
+Even if a department doesn't exist.
+
+INNER JOIN vs LEFT JOIN
+INNER JOIN
+SELECT
+e.name,
+d.department_name
+FROM employees_join e
+INNER JOIN departments d
+ON e.department_id=d.department_id;
+Output
+Name
+Department
+Rahul
+IT
+Amit
+HR
+Neha
+IT
+Priya
+Sales
+Vikas
+Finance
+Rohit
+HR
+
+❌ Karan is missing because department 999 doesn't exist.
+
+LEFT JOIN
+SELECT
+e.name,
+d.department_name
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id;
+Output
+Name
+Department
+Rahul
+IT
+Amit
+HR
+Neha
+IT
+Priya
+Sales
+Vikas
+Finance
+Rohit
+HR
+Karan
+NULL
+
+Why?
+Because LEFT JOIN keeps all employees, even if there is no matching department.
+
+Why NULL?
+SQL searched for:
+999
+inside the Departments table.
+It couldn't find it.
+So SQL fills the missing columns with:
+NULL
+
+Example 1
+Show employee name and department.
+SELECT
+e.name,
+d.department_name
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id;
+
+Example 2
+Show employees without a department.
+This is one of the most common interview questions.
+SELECT
+e.name,
+e.department_id
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id
+WHERE d.department_id IS NULL;
+Output
+Name
+Department ID
+Karan
+999
+
+
+Why Does This Work?
+For Karan:
+department_id = 999
+Departments table has:
+101
+102
+103
+104
+105
+No match.
+So SQL creates:
+name
+department_name
+Karan
+NULL
+
+Then
+WHERE d.department_id IS NULL
+returns only unmatched employees.
+
+Example 3
+Show all employees and replace NULL with "No Department".
+SQLite:
+SELECT
+e.name,
+COALESCE(d.department_name,'No Department') AS Department
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id;
+Output
+Name
+Department
+Rahul
+IT
+Karan
+No Department
+
+
+Example 4
+Find the number of employees in each department.
+Notice:
+Marketing has no employees.
+SELECT
+d.department_name,
+COUNT(e.emp_id) AS Total_Employees
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id=e.department_id
+GROUP BY d.department_name;
+Output
+Department
+Employees
+IT
+2
+HR
+2
+Sales
+1
+Finance
+1
+Marketing
+0
+
+
+Why COUNT(emp_id)?
+Because:
+COUNT(*)
+would count the Marketing row as 1.
+But
+COUNT(e.emp_id)
+counts only non-NULL employee IDs.
+This is a very common interview question.
+
+COUNT(*) vs COUNT(column)
+Suppose Marketing has no employees.
+LEFT JOIN creates:
+department
+emp_id
+Marketing
+NULL
+
+Now compare:
+COUNT(*)
+Returns:
+1
+because the row exists.
+But
+COUNT(emp_id)
+Returns:
+0
+because NULL values are not counted.
+⭐ Interview Tip: When counting matching rows after a LEFT JOIN, use COUNT(right_table.primary_key) instead of COUNT(*).
+
+Example 5
+Sort employees by department.
+SELECT
+e.name,
+COALESCE(d.department_name,'No Department') AS Department
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id
+ORDER BY Department;
+
+Practice Questions (with Answers)
+Q1. Show all employees with department names.
+SELECT
+e.name,
+d.department_name
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id;
+
+Q2. Show employees without a matching department.
+SELECT
+e.name
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id
+WHERE d.department_id IS NULL;
+
+Q3. Replace NULL department names with "No Department".
+SELECT
+e.name,
+COALESCE(d.department_name,'No Department') AS Department
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id;
+
+Q4. Count employees in each department.
+SELECT
+d.department_name,
+COUNT(e.emp_id) AS Total_Employees
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id=e.department_id
+GROUP BY d.department_name;
+
+Q5. Show all departments, including those with no employees.
+SELECT
+d.department_name,
+e.name
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id=e.department_id;
+
+Q6. Find departments with zero employees.
+SELECT
+d.department_name
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id=e.department_id
+WHERE e.emp_id IS NULL;
+
+Q7. Show employee name, salary, and department.
+SELECT
+e.name,
+e.salary,
+COALESCE(d.department_name,'No Department') AS Department
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id;
+
+Q8. Count employees in every department and sort by count.
+SELECT
+d.department_name,
+COUNT(e.emp_id) AS Total_Employees
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id=e.department_id
+GROUP BY d.department_name
+ORDER BY Total_Employees DESC;
+
+Q9. Show employees earning more than ₹50,000 with department names.
+SELECT
+e.name,
+e.salary,
+COALESCE(d.department_name,'No Department') AS Department
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id
+WHERE e.salary > 50000;
+
+Q10. Show all employees sorted by department.
+SELECT
+e.name,
+COALESCE(d.department_name,'No Department') AS Department
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id
+ORDER BY Department;
+
+Mini Challenge (with Answers)
+Q1. Find employees who don't belong to any department.
+SELECT
+e.name
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id
+WHERE d.department_id IS NULL;
+
+Q2. Find departments with no employees.
+SELECT
+d.department_name
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id=e.department_id
+WHERE e.emp_id IS NULL;
+
+Q3. Show every department and its average salary (departments with no employees should still appear).
+SELECT
+d.department_name,
+AVG(e.salary) AS Average_Salary
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id=e.department_id
+GROUP BY d.department_name;
+For Marketing, AVG(e.salary) will be NULL because there are no salaries to average.
+
+Q4. Show all employees and write "No Department" if no match exists.
+SELECT
+e.name,
+COALESCE(d.department_name,'No Department') AS Department
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id=d.department_id;
+
+Q5. Find the department(s) with zero employees.
+SELECT
+d.department_name
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id=e.department_id
+GROUP BY d.department_name
+HAVING COUNT(e.emp_id) = 0;
+
+
+Interview Questions (with Answers)
+1. What is a LEFT JOIN?
+Answer:
+A LEFT JOIN returns all rows from the left table and matching rows from the right table. If there is no match, the right table columns contain NULL.
+
+2. What is the difference between INNER JOIN and LEFT JOIN?
+INNER JOIN
+LEFT JOIN
+Returns only matching rows
+Returns all rows from the left table plus matching rows from the right
+Unmatched rows are excluded
+Unmatched rows appear with NULL values
+
+
+3. Why do NULL values appear in a LEFT JOIN?
+Answer:
+Because SQL could not find a matching row in the right table.
+
+4. How do you find rows with no match?
+Answer:
+Use a LEFT JOIN and filter for NULL in the right table.
+SELECT e.name
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id = d.department_id
+WHERE d.department_id IS NULL;
+
+5. Why use COUNT(column) instead of COUNT(*) after a LEFT JOIN?
+Answer:
+COUNT(column) ignores NULL values, so it correctly counts only matching rows. COUNT(*) counts every returned row, even when the joined columns are NULL.
+
+Quick Cheat Sheet
+-- Basic LEFT JOIN
+SELECT e.name, d.department_name
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id = d.department_id;
+
+-- Find unmatched employees
+SELECT e.name
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id = d.department_id
+WHERE d.department_id IS NULL;
+
+-- Replace NULL
+SELECT e.name,
+COALESCE(d.department_name,'No Department')
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id = d.department_id;
+
+-- Count employees per department
+SELECT d.department_name,
+COUNT(e.emp_id)
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id = e.department_id
+GROUP BY d.department_name;
+ Day 17
+ RIGHT JOIN + FULL OUTER JOIN
+⭐ Interview Importance: Very High
+Today we'll learn:
+RIGHT JOIN
+FULL OUTER JOIN
+INNER vs LEFT vs RIGHT vs FULL
+What happens with unmatched records
+SQLite-specific behavior
+Practice questions with answers
+Interview questions with answers
+
+1. First, understand the basic idea
+We already learned:
+INNER JOIN
+Give me only matching records.
+LEFT JOIN
+Give me everything from the left table, even if there is no match.
+Now:
+RIGHT JOIN
+Give me everything from the right table, even if there is no match.
+FULL OUTER JOIN
+Give me everything from both tables, whether there is a match or not.
+
+2. Our Tables
+We'll continue using:
+employees_join
+emp_id
+name
+salary
+department_id
+1
+Rahul
+50000
+101
+2
+Amit
+45000
+102
+3
+Neha
+70000
+101
+4
+Priya
+40000
+103
+5
+Vikas
+90000
+104
+6
+Rohit
+55000
+102
+7
+Karan
+60000
+999
+
+departments
+department_id
+department_name
+101
+IT
+102
+HR
+103
+Sales
+104
+Finance
+105
+Marketing
+
+Notice two important things:
+Karan:
+department_id = 999
+but department 999 doesn't exist.
+And:
+Marketing:
+department_id = 105
+but no employee belongs to department 105.
+These two unmatched records will help us understand today's joins.
+
+3. RIGHT JOIN
+What is RIGHT JOIN?
+A RIGHT JOIN returns:
+✅ All rows from the right table
+✅ Matching rows from the left table
+✅ NULL when there is no matching row
+Syntax:
+SELECT columns
+FROM table1
+RIGHT JOIN table2
+ON table1.column = table2.column;
+
+4. Simple Example
+Let's put employees_join on the left and departments on the right:
+SELECT
+   e.name,
+   d.department_name
+FROM employees_join e
+RIGHT JOIN departments d
+ON e.department_id = d.department_id;
+The important thing is:
+employees_join = LEFT
+departments    = RIGHT
+Therefore:
+Keep ALL departments.
+
+Expected result
+Employee
+Department
+Rahul
+IT
+Neha
+IT
+Amit
+HR
+Rohit
+HR
+Priya
+Sales
+Vikas
+Finance
+NULL
+Marketing
+
+Why is Marketing included?
+Because departments is the right table, and RIGHT JOIN keeps all rows from the right table.
+Marketing has no employee, so:
+Employee = NULL
+Department = Marketing
+
+⭐ Important Interview Concept
+Remember this:
+LEFT JOIN
+   ↓
+Keep everything from LEFT table
+
+RIGHT JOIN
+   ↓
+Keep everything from RIGHT table
+
+5. RIGHT JOIN in SQLite
+This is important for you because you're using SQLite.
+Modern SQLite versions support:
+RIGHT JOIN
+So this works in current SQLite:
+SELECT
+   e.name,
+   d.department_name
+FROM employees_join e
+RIGHT JOIN departments d
+ON e.department_id = d.department_id;
+However, if your SQLite extension/environment doesn't support RIGHT JOIN, you can simply reverse the tables and use LEFT JOIN.
+For example:
+SELECT
+   e.name,
+   d.department_name
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id = e.department_id;
+This gives the same logical result.
+⭐ Remember this trick
+A RIGHT JOIN B
+
+is logically equivalent to
+
+B LEFT JOIN A
+This is extremely useful when working with databases that don't support RIGHT JOIN.
+
+6. Finding Departments With No Employees
+This is a very common interview question.
+We want:
+Marketing
+because Marketing has no employees.
+Using RIGHT JOIN:
+SELECT
+   d.department_name
+FROM employees_join e
+RIGHT JOIN departments d
+ON e.department_id = d.department_id
+WHERE e.emp_id IS NULL;
+Result:
+Marketing
+
+7. Same Question Using LEFT JOIN
+Because we can reverse the tables:
+SELECT
+   d.department_name
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id = e.department_id
+WHERE e.emp_id IS NULL;
+Same answer:
+Marketing
+
+8. RIGHT JOIN vs LEFT JOIN
+Let's make it very simple.
+LEFT JOIN
+FROM employees e
+LEFT JOIN departments d
+Means:
+Keep all employees.
+So Karan appears.
+
+RIGHT JOIN
+FROM employees e
+RIGHT JOIN departments d
+Means:
+Keep all departments.
+So Marketing appears.
+
+9. FULL OUTER JOIN
+Now we reach one of the most important concepts.
+What is FULL OUTER JOIN?
+FULL OUTER JOIN returns:
+All matching and unmatched rows from both tables.
+So:
+LEFT JOIN
++
+RIGHT JOIN
+=
+FULL OUTER JOIN
+Conceptually.
+
+10. Example
+SELECT
+   e.name,
+   d.department_name
+FROM employees_join e
+FULL OUTER JOIN departments d
+ON e.department_id = d.department_id;
+The result includes:
+Matching employees
+Rahul → IT
+Amit → HR
+Neha → IT
+Priya → Sales
+Vikas → Finance
+Rohit → HR
+Unmatched employee
+Karan → NULL
+Unmatched department
+NULL → Marketing
+So conceptually:
+Employee
+Department
+Rahul
+IT
+Neha
+IT
+Amit
+HR
+Rohit
+HR
+Priya
+Sales
+Vikas
+Finance
+Karan
+NULL
+NULL
+Marketing
+
+
+11. FULL OUTER JOIN in SQLite
+Modern SQLite versions support:
+FULL OUTER JOIN
+So you can try:
+SELECT
+   e.name,
+   d.department_name
+FROM employees_join e
+FULL OUTER JOIN departments d
+ON e.department_id = d.department_id;
+But here's an important interview point:
+Older SQLite versions did not support FULL OUTER JOIN.
+The traditional SQLite solution is:
+SELECT
+   e.name,
+   d.department_name
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id = d.department_id
+
+UNION
+
+SELECT
+   e.name,
+   d.department_name
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id = e.department_id;
+This combines:
+LEFT JOIN
++
+reverse LEFT JOIN
+to simulate a FULL OUTER JOIN.
+
+12. Why UNION?
+Suppose the first query gives:
+All employees + matching departments
+and the second query gives:
+All departments + matching employees
+Some rows appear in both.
+UNION removes duplicates.
+Therefore we get the equivalent of:
+FULL OUTER JOIN
+
+13. Four JOINs — The Easy Way
+This is something I want you to memorize.
+JOIN
+What does it keep?
+INNER JOIN
+Matching rows only
+LEFT JOIN
+Everything from LEFT
+RIGHT JOIN
+Everything from RIGHT
+FULL OUTER JOIN
+Everything from BOTH
+
+Think:
+INNER
+ ↓
+Only common
+
+LEFT
+ ↓
+Everything on left
+
+RIGHT
+ ↓
+Everything on right
+
+FULL
+ ↓
+Everything everywhere
+
+14. Visual Understanding
+Imagine:
+Employees                Departments
+
+   A  ────────────  A
+   B  ────────────  B
+   C  ────────────  C
+   D  ────────────  D
+   E  ────────────  E
+
+   F                 ← unmatched employee
+
+                     G ← unmatched department
+INNER JOIN
+A B C D E
+LEFT JOIN
+A B C D E F
+RIGHT JOIN
+A B C D E G
+FULL OUTER JOIN
+A B C D E F G
+
+15. Practice Questions + Answers
+As you requested earlier, I'll continue giving the answer immediately for each question.
+
+Q1. Show all departments and their employees.
+SELECT
+   d.department_name,
+   e.name
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id = e.department_id;
+Why LEFT JOIN?
+Because we want all departments, including Marketing.
+
+Q2. Find departments without employees.
+SELECT
+   d.department_name
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id = e.department_id
+WHERE e.emp_id IS NULL;
+Answer:
+Marketing
+
+Q3. Show all employees, including employees without departments.
+SELECT
+   e.name,
+   d.department_name
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id = d.department_id;
+Karan will appear with:
+NULL
+
+Q4. Find employees whose department doesn't exist.
+SELECT
+   e.name,
+   e.department_id
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id = d.department_id
+WHERE d.department_id IS NULL;
+Result:
+name
+department_id
+Karan
+999
+
+
+Q5. Use RIGHT JOIN to show all departments.
+SELECT
+   e.name,
+   d.department_name
+FROM employees_join e
+RIGHT JOIN departments d
+ON e.department_id = d.department_id;
+
+Q6. Use RIGHT JOIN to find departments without employees.
+SELECT
+   d.department_name
+FROM employees_join e
+RIGHT JOIN departments d
+ON e.department_id = d.department_id
+WHERE e.emp_id IS NULL;
+Answer:
+Marketing
+
+Q7. Show all records from both tables.
+If your SQLite version supports FULL OUTER JOIN:
+SELECT
+   e.name,
+   d.department_name
+FROM employees_join e
+FULL OUTER JOIN departments d
+ON e.department_id = d.department_id;
+
+Q8. Simulate FULL OUTER JOIN in SQLite.
+SELECT
+   e.name,
+   d.department_name
+FROM employees_join e
+LEFT JOIN departments d
+ON e.department_id = d.department_id
+
+UNION
+
+SELECT
+   e.name,
+   d.department_name
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id = e.department_id;
+
+Q9. Count employees in every department, including departments with zero employees.
+SELECT
+   d.department_name,
+   COUNT(e.emp_id) AS total_employees
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id = e.department_id
+GROUP BY d.department_name;
+Marketing will show:
+Marketing | 0
+
+Q10. Find departments having at least one employee.
+SELECT
+   d.department_name,
+   COUNT(e.emp_id) AS total_employees
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id = e.department_id
+GROUP BY d.department_name
+HAVING COUNT(e.emp_id) > 0;
+
+🧠 Interview Questions
+Q1. What is RIGHT JOIN?
+Answer:
+RIGHT JOIN returns all rows from the right table and matching rows from the left table. If no match exists, columns from the left table contain NULL.
+
+Q2. What is FULL OUTER JOIN?
+Answer:
+FULL OUTER JOIN returns all rows from both tables. Matching rows are combined, while unmatched rows contain NULLvalues for the other table.
+
+Q3. Difference between LEFT JOIN and RIGHT JOIN?
+Answer:
+The difference is which table's unmatched rows are preserved.
+LEFT JOIN  → preserves LEFT table
+RIGHT JOIN → preserves RIGHT table
+
+Q4. What does FULL OUTER JOIN return?
+Answer:
+It returns:
+Matching rows
++
+Unmatched rows from left
++
+Unmatched rows from right
+
+Q5. Does SQLite support RIGHT JOIN?
+Answer:
+Modern SQLite versions support RIGHT JOIN. If you're using an older SQLite version that doesn't, you can reverse the tables and use LEFT JOIN.
+
+Q6. Does SQLite support FULL OUTER JOIN?
+Answer:
+Modern SQLite versions support FULL OUTER JOIN. For older versions, it can be simulated using LEFT JOIN + UNION + a reversed LEFT JOIN.
+
+Q7. How can you simulate RIGHT JOIN using LEFT JOIN?
+Answer:
+Reverse the tables.
+Instead of:
+A RIGHT JOIN B
+use:
+B LEFT JOIN A
+
+Q8. How can you simulate FULL OUTER JOIN in older SQLite?
+Answer:
+Use two LEFT JOINs combined with UNION.
+SELECT ...
+FROM A
+LEFT JOIN B ...
+
+UNION
+
+SELECT ...
+FROM B
+LEFT JOIN A ...;
+
+🔥 Very Important Interview Question
+"Find departments that don't have any employees."
+This is a classic interview question.
+Best answer:
+SELECT
+   d.department_name
+FROM departments d
+LEFT JOIN employees_join e
+ON d.department_id = e.department_id
+WHERE e.emp_id IS NULL;
+
+📌 Your JOIN Cheat Sheet
+
+-- INNER
+SELECT *
+FROM A
+INNER JOIN B
+ON A.id = B.id;
+
+
+-- LEFT
+SELECT *
+FROM A
+LEFT JOIN B
+ON A.id = B.id;
+
+
+-- RIGHT
+SELECT *
+FROM A
+RIGHT JOIN B
+ON A.id = B.id;
+
+
+-- FULL
+SELECT *
+FROM A
+FULL OUTER JOIN B
+ON A.id = B.id;
+
+📅 Day 18: SELF JOIN
+🎯 Today's Goal
+By the end of today, you'll understand:
+✅ What is Self Join
+✅ Why Self Join is needed
+✅ Manager-Employee example
+✅ How aliases work
+✅ INNER SELF JOIN
+✅ LEFT SELF JOIN
+✅ Practice Questions (with answers)
+✅ Interview Questions (with answers)
+
+1. What is a Self Join?
+A Self Join means:
+Joining a table with itself.
+Normal JOIN:
+employees  + departments
+Self Join:
+employees + employees
+Same table, two roles.
+
+2. Why Do We Need It?
+Imagine this table:
+Employees Table
+emp_id
+name
+manager_id
+1
+Rahul
+NULL
+2
+Amit
+1
+3
+Neha
+1
+4
+Priya
+2
+5
+Vikas
+2
+6
+Rohit
+3
+
+Question:
+Who is Amit's manager?
+Amit has:
+manager_id = 1
+Now we need to find:
+emp_id = 1
+which is:
+Rahul
+But Rahul is in the same table.
+Therefore:
+employees
+JOIN
+employees
+This is called a Self Join.
+
+3. Create Table in SQLite
+CREATE TABLE employees_self (
+   emp_id INTEGER PRIMARY KEY,
+   name TEXT,
+   manager_id INTEGER
+);
+Insert data:
+INSERT INTO employees_self VALUES
+(1,'Rahul',NULL),
+(2,'Amit',1),
+(3,'Neha',1),
+(4,'Priya',2),
+(5,'Vikas',2),
+(6,'Rohit',3);
+View table:
+SELECT * FROM employees_self;
+Output:
+emp_id
+name
+manager_id
+1
+Rahul
+NULL
+2
+Amit
+1
+3
+Neha
+1
+4
+Priya
+2
+5
+Vikas
+2
+6
+Rohit
+3
+
+
+4. Visual Understanding
+Rahul (1)
+  |
+  |---- Amit (2)
+  |          |
+  |          |---- Priya (4)
+  |          |
+  |          |---- Vikas (5)
+  |
+  |---- Neha (3)
+             |
+             |---- Rohit (6)
+
+5. Why Aliases Are Important
+Since we use the same table twice:
+employees_self
+employees_self
+SQL gets confused.
+So we create aliases:
+e = Employee
+
+m = Manager
+Think:
+employees_self e
+employees_self m
+Actually:
+Employee Table → e
+Manager Table → m
+Even though both are the same table.
+
+6. First Self Join
+Show employee name and manager name.
+SELECT
+   e.name AS Employee,
+   m.name AS Manager
+FROM employees_self e
+INNER JOIN employees_self m
+ON e.manager_id = m.emp_id;
+
+How It Works
+For Amit:
+manager_id = 1
+Manager table:
+emp_id = 1 → Rahul
+Match:
+1 = 1
+Result:
+Employee
+Manager
+Amit
+Rahul
+Neha
+Rahul
+Priya
+Amit
+Vikas
+Amit
+Rohit
+Neha
+
+
+Important
+Where is Rahul?
+Rahul has:
+manager_id = NULL
+NULL = anything is never true.
+Therefore Rahul does not appear.
+
+7. LEFT SELF JOIN
+Suppose we want ALL employees, including Rahul.
+Use:
+SELECT
+   e.name AS Employee,
+   m.name AS Manager
+FROM employees_self e
+LEFT JOIN employees_self m
+ON e.manager_id = m.emp_id;
+Output:
+Employee
+Manager
+Rahul
+NULL
+Amit
+Rahul
+Neha
+Rahul
+Priya
+Amit
+Vikas
+Amit
+Rohit
+Neha
+
+
+Replace NULL
+SELECT
+   e.name AS Employee,
+   COALESCE(m.name,'No Manager') AS Manager
+FROM employees_self e
+LEFT JOIN employees_self m
+ON e.manager_id = m.emp_id;
+Output:
+Employee
+Manager
+Rahul
+No Manager
+Amit
+Rahul
+
+
+8. Find Employees Under Rahul
+SELECT
+   e.name
+FROM employees_self e
+INNER JOIN employees_self m
+ON e.manager_id = m.emp_id
+WHERE m.name='Rahul';
+Output:
+name
+Amit
+Neha
+
+
+9. Count Employees Under Each Manager
+SELECT
+   m.name AS Manager,
+   COUNT(e.emp_id) AS Total_Employees
+FROM employees_self m
+LEFT JOIN employees_self e
+ON e.manager_id = m.emp_id
+GROUP BY m.name;
+Output:
+Manager
+Employees
+Rahul
+2
+Amit
+2
+Neha
+1
+Priya
+0
+Vikas
+0
+Rohit
+0
+
+
+10. Find Managers Having More Than One Employee
+SELECT
+   m.name,
+   COUNT(e.emp_id) AS Total
+FROM employees_self m
+LEFT JOIN employees_self e
+ON e.manager_id = m.emp_id
+GROUP BY m.name
+HAVING COUNT(e.emp_id) > 1;
+Output:
+Manager
+Total
+Rahul
+2
+Amit
+2
+
+
+Practice Questions (with Answers)
+
+Q1. Show employee and manager names.
+SELECT
+   e.name AS Employee,
+   m.name AS Manager
+FROM employees_self e
+LEFT JOIN employees_self m
+ON e.manager_id = m.emp_id;
+
+Q2. Show employees without managers.
+SELECT
+   e.name
+FROM employees_self e
+LEFT JOIN employees_self m
+ON e.manager_id = m.emp_id
+WHERE m.emp_id IS NULL;
+Result:
+Rahul
+
+Q3. Find employees managed by Rahul.
+SELECT
+   e.name
+FROM employees_self e
+INNER JOIN employees_self m
+ON e.manager_id = m.emp_id
+WHERE m.name='Rahul';
+
+Q4. Count employees under each manager.
+SELECT
+   m.name,
+   COUNT(e.emp_id)
+FROM employees_self m
+LEFT JOIN employees_self e
+ON e.manager_id = m.emp_id
+GROUP BY m.name;
+
+Q5. Find managers with more than one employee.
+SELECT
+   m.name,
+   COUNT(e.emp_id)
+FROM employees_self m
+LEFT JOIN employees_self e
+ON e.manager_id = m.emp_id
+GROUP BY m.name
+HAVING COUNT(e.emp_id) > 1;
+
+Q6. Show employee ID and manager ID with names.
+SELECT
+   e.emp_id,
+   e.name,
+   m.emp_id,
+   m.name
+FROM employees_self e
+LEFT JOIN employees_self m
+ON e.manager_id = m.emp_id;
+
+Q7. Replace NULL manager with "CEO".
+SELECT
+   e.name,
+   COALESCE(m.name,'CEO')
+FROM employees_self e
+LEFT JOIN employees_self m
+ON e.manager_id = m.emp_id;
+
+Q8. Find employees whose manager is Amit.
+SELECT
+   e.name
+FROM employees_self e
+INNER JOIN employees_self m
+ON e.manager_id = m.emp_id
+WHERE m.name='Amit';
+Output:
+Priya
+Vikas
+
+Q9. Find employees whose manager is Neha.
+SELECT
+   e.name
+FROM employees_self e
+INNER JOIN employees_self m
+ON e.manager_id = m.emp_id
+WHERE m.name='Neha';
+Output:
+Rohit
+
+Q10. Find managers with zero employees.
+SELECT
+   m.name
+FROM employees_self m
+LEFT JOIN employees_self e
+ON e.manager_id = m.emp_id
+GROUP BY m.name
+HAVING COUNT(e.emp_id)=0;
+Output:
+Priya
+Vikas
+Rohit
+
+Interview Questions
+1. What is a Self Join?
+Answer:
+A Self Join is a join where a table is joined with itself.
+
+2. Why is Self Join used?
+Answer:
+To represent hierarchical relationships like:
+Employee → Manager
+Parent → Child
+Category → Subcategory
+
+3. Why are aliases necessary?
+Answer:
+Because the same table is used twice, aliases help SQL distinguish between the two roles.
+Example:
+e = Employee
+m = Manager
+
+4. Difference between INNER SELF JOIN and LEFT SELF JOIN?
+INNER SELF JOIN
+Returns only employees who have managers.
+LEFT SELF JOIN
+Returns all employees, including those without managers.
+
+5. How do you find employees without managers?
+SELECT e.name
+FROM employees_self e
+LEFT JOIN employees_self m
+ON e.manager_id = m.emp_id
+WHERE m.emp_id IS NULL;
+
+Real-World Examples
+Self Join is used for:
+Employee Hierarchy
+Employee → Manager
+Category Structure
+Electronics
+   |
+   |-- Mobile
+   |-- Laptop
+Family Tree
+Person → Parent
+Cities
+City → Connected City
+
+Quick Cheat Sheet
+-- Self Join
+SELECT
+e.name,
+m.name
+FROM employees_self e
+JOIN employees_self m
+ON e.manager_id = m.emp_id;
+
+-- Left Self Join
+SELECT
+e.name,
+COALESCE(m.name,'No Manager')
+FROM employees_self e
+LEFT JOIN employees_self m
+ON e.manager_id = m.emp_id;
+
+-- Count employees under managers
+SELECT
+m.name,
+COUNT(e.emp_id)
+FROM employees_self m
+LEFT JOIN employees_self e
+ON e.manager_id = m.emp_id
+GROUP BY m.name;
+
+
+
+
+
+

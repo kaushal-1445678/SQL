@@ -1,0 +1,262 @@
+that's my roadmap now please teach me day 2 in simple language along with practice question and interview questions along with answer and I am practicing in vscode using sqlite3.
+
+30-Day Day-Wise SQL Roadmap
+Week 1: SQL Basics + Core Query Writing
+Day 1: What is SQL and database basics
+Learn what database, table, row, column mean
+Learn DBMS vs RDBMS
+Learn SQL command categories:
+DDL
+DML
+DQL
+TCL
+DCL
+Practice reading simple table structures
+Day 2: SELECT, FROM, WHERE
+Learn basic query structure
+SELECT
+FROM
+WHERE
+=, >, <, >=, <=
+Practice simple filters
+Example:
+SELECT name, salary
+FROM employees
+WHERE salary > 50000;
+Day 3: DISTINCT, ORDER BY, LIMIT / TOP
+DISTINCT
+ORDER BY ASC/DESC
+LIMIT
+TOP if using SQL Server
+Practice getting top records
+Day 4: Aliases and arithmetic operations
+Column alias with AS
+Table alias
++, -, *, /
+Practice making queries cleaner
+Day 5: DDL Commands
+CREATE
+ALTER
+DROP
+TRUNCATE
+RENAME
+Understand difference between DROP and TRUNCATE
+Day 6: DML Commands
+INSERT
+UPDATE
+DELETE
+Learn how each works
+Learn when WHERE is important in UPDATE and DELETE
+Day 7: Revision + Practice Day
+Revise all queries from Day 1–6
+Write 20 basic queries
+Practice on one sample table like employees
+
+Week 2: Filtering + Functions + Aggregation
+Day 8: Filtering conditions
+AND
+OR
+NOT
+IN
+BETWEEN
+LIKE
+Day 9: NULL handling
+IS NULL
+IS NOT NULL
+difference between NULL and empty string
+use COALESCE()
+Day 10: Aggregate functions
+COUNT()
+SUM()
+AVG()
+MIN()
+MAX()
+Day 11: GROUP BY
+grouping data
+one row per group
+common mistakes in GROUP BY
+Day 12: HAVING
+difference between WHERE and HAVING
+practice filtering grouped data
+Day 13: String functions
+UPPER()
+LOWER()
+LENGTH()
+SUBSTRING()
+CONCAT()
+TRIM()
+Day 14: Date functions
+CURRENT_DATE
+NOW()
+DATEADD
+DATEDIFF
+EXTRACT
+practice date-based queries
+
+Week 3: Joins + Subqueries
+Day 15: Inner Join
+why joins are used
+how matching works
+practice on two tables
+Day 16: Left Join
+important for interview
+understand unmatched rows
+Day 17: Right Join and Full Join
+know behavior of both
+compare left vs right vs full
+Day 18: Self Join
+useful for manager-employee type problems
+practice with same table joined to itself
+Day 19: Join practice day
+write 15 join queries
+focus on result understanding
+Day 20: Subqueries basics
+subquery in WHERE
+subquery in FROM
+scalar subquery
+Day 21: Correlated subquery + EXISTS
+EXISTS
+NOT EXISTS
+correlated subqueries
+practice “find employees with highest salary in each department” type problems
+
+Week 4: CTE, Window Functions, Set Operations
+Day 22: CTE basics
+WITH
+why CTE is cleaner than nested subquery
+practice one-step CTEs
+Day 23: Multiple CTEs
+chain CTEs
+solve a problem in steps
+Day 24: Recursive CTE
+basic idea only
+hierarchy, tree-like data
+know the syntax
+Day 25: Window functions introduction
+what makes window functions different from aggregation
+OVER()
+PARTITION BY
+ORDER BY inside window
+Day 26: ROW_NUMBER, RANK, DENSE_RANK
+very important
+difference between them
+practice top-N per group
+Day 27: SUM/AVG/COUNT with OVER
+running total
+moving average
+partition-based calculations
+Day 28: Set operations
+UNION
+UNION ALL
+INTERSECT
+EXCEPT
+Day 29: Mixed practice problems
+joins + group by
+subqueries + CTE
+window functions + filters
+solve 10 interview-style queries
+Day 30: Full revision + mock interview
+revise all topics
+write queries without looking at notes
+attempt 1 mock interview round
+
+What You Must Be Strong In
+For your interview, these are the most important topics:
+1. Basics
+SELECT
+WHERE
+DISTINCT
+ORDER BY
+LIMIT
+aliases
+2. Filtering
+AND, OR, NOT
+IN, BETWEEN, LIKE
+NULL handling
+3. Aggregation
+COUNT, SUM, AVG, MIN, MAX
+GROUP BY
+HAVING
+4. Joins
+INNER JOIN
+LEFT JOIN
+RIGHT JOIN
+FULL JOIN
+SELF JOIN
+5. Subqueries
+scalar subquery
+correlated subquery
+EXISTS / NOT EXISTS
+6. Window Functions
+ROW_NUMBER()
+RANK()
+DENSE_RANK()
+SUM() OVER()
+PARTITION BY
+7. CTE
+WITH clause
+recursive CTE basics
+8. Set Operations
+UNION
+UNION ALL
+INTERSECT
+EXCEPT
+
+Interview Questions You Should Practice
+Basic SQL
+What is SQL?
+What is the difference between SQL and NoSQL?
+What is the difference between DDL and DML?
+What is the difference between DELETE, TRUNCATE, and DROP?
+What is the difference between WHERE and HAVING?
+What is the use of DISTINCT?
+What is the use of aliases in SQL?
+Filtering
+How do AND, OR, and NOT work?
+What is the difference between IN and BETWEEN?
+What is the difference between LIKE and =?
+How do you handle NULL values?
+What is the difference between IS NULL and = NULL?
+Aggregation
+What does GROUP BY do?
+Why is HAVING used after GROUP BY?
+What is the difference between COUNT(*) and COUNT(column_name)?
+Can you use WHERE with aggregate functions?
+How do you find duplicate records?
+Joins
+What is a join?
+What is the difference between INNER JOIN and LEFT JOIN?
+What is the difference between LEFT JOIN and RIGHT JOIN?
+What is the difference between LEFT JOIN and FULL JOIN?
+What is a self join?
+How do you find records present in one table but not another?
+Subqueries
+What is a subquery?
+What is the difference between a subquery and a join?
+What is a correlated subquery?
+What is EXISTS?
+What is NOT EXISTS?
+Window Functions
+What is a window function?
+What is the difference between ROW_NUMBER, RANK, and DENSE_RANK?
+How do you get top 3 salaries in each department?
+How do you calculate running total?
+What does PARTITION BY do?
+CTE and Set Operations
+What is a CTE?
+Why use CTE instead of subquery?
+What is a recursive CTE?
+What is the difference between UNION and UNION ALL?
+What is the difference between INTERSECT and EXCEPT?
+Practical Interview SQL Questions
+Find second highest salary
+Find duplicate rows
+Find employees with no department
+Find departments with more than 5 employees
+Find top 2 salary holders in each department
+Find consecutive records
+Find employees whose salary is greater than department average
+Find customers who placed orders in last 30 days
+Find records missing in one table
+Find running total of sales
+
