@@ -7744,6 +7744,20 @@ department_id	employee_count
 102	2
 Q2. Show employees earning more than the company average.
 
+Example:
+
+WITH avg_salary_cte AS (
+    SELECT AVG(salary) AS avg_salary
+    FROM day20_employees
+)
+SELECT
+    name,
+    salary
+FROM day20_employees
+WHERE salary > (SELECT avg_salary FROM avg_salary_cte); 
+
+OR YOU CAN USE CROSS JOIN LIKE:-
+
 WITH company_average AS (
     SELECT AVG(salary) AS average_salary
     FROM day19_employees
