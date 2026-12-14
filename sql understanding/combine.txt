@@ -7009,6 +7009,953 @@ LEFT JOIN employees_self e
 ON e.manager_id = m.emp_id
 GROUP BY m.name;
 
+Day 19: JOIN Practice Day
+Today’s goal: Practice how to choose a JOIN, understand its result, and answer interview-style questions.
+
+We’ll use SQLite in the VS Code terminal. Each practice question includes its answer and expected result.
+
+1. Quick JOIN Revision
+JOIN	What it returns
+INNER JOIN	Only matching rows
+LEFT JOIN	All rows from the left table and matching rows from the right
+RIGHT JOIN	All rows from the right table and matching rows from the left
+FULL OUTER JOIN	Matching and unmatched rows from both tables
+SELF JOIN	A table joined with itself
+Important: SQLite added RIGHT JOIN and FULL OUTER JOIN in version 3.39.0. We’ll check your version below.
+
+2. Create Your Practice Tables
+Open the VS Code terminal and run:
+
+sqlite3 day19_practice.db
+
+This opens or creates a database in the terminal’s current folder. Use a new database name if you already have a file with this name.
+
+At the sqlite> prompt, run:
+
+.headers on
+.mode column
+SELECT sqlite_version();
+
+Now create the tables. These names are different from your previous practice tables.
+
+CREATE TABLE day19_departments (
+    department_id INTEGER PRIMARY KEY,
+    department_name TEXT NOT NULL
+);
+
+CREATE TABLE day19_employees (
+    emp_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    salary INTEGER,
+    department_id INTEGER,
+    manager_id INTEGER
+);
+
+Insert the sample data:
+
+INSERT INTO day19_departments (department_id, department_name)
+VALUES
+    (101, 'IT'),
+    (102, 'HR'),
+    (103, 'Sales'),
+    (104, 'Finance'),
+    (105, 'Marketing');
+
+INSERT INTO day19_employees
+    (emp_id, name, salary, department_id, manager_id)
+VALUES
+    (1, 'Rahul', 50000, 101, NULL),
+    (2, 'Amit', 45000, 102, 1),
+    (3, 'Neha', 70000, 101, 1),
+    (4, 'Priya', 40000, 103, 2),
+    (5, 'Vikas', 90000, 104, 2),
+    (6, 'Rohit', 55000, 102, 3),
+    (7, 'Karan', 60000, NULL, NULL);
+
+    Check the data:
+
+    SELECT * FROM day19_departments;
+SELECT * FROM day19_employees;
+
+Notice:
+
+Marketing has no employees.
+Karan has no department.
+Rahul and Karan have no manager.
+The other employees have a manager_id that matches another employee’s emp_id.
+Run the creation and insert statements once. Running them again in the same database will cause errors because the tables or IDs already exist.
+
+3. How JOIN Questions Appear in Interviews
+An interviewer may show you table structures and ask:
+
+“Given employee and department tables, show each employee’s name and department name. Include employees who have no department.”
+
+Before writing SQL, ask yourself:
+
+What should appear in the result? Employee name and department name.
+Where is each value? Names are in employees; department names are in departments.
+Which columns connect the tables? department_id.
+Which rows must be kept? All employees, even unmatched ones.
+Which JOIN fits? employees LEFT JOIN departments.
+If “include employees who have no department” is not stated, ask the interviewer. You can also state your assumption before writing the query.
+
+4. Practice Questions With Answers
+Try each question yourself first. The answers below use the sample data above. Result order may differ because SQL does not guarantee an order without ORDER BY.
+
+Q1. Show employee names and their department names, only when a department matches.
+SELECT
+    e.name,
+    d.department_name
+FROM day19_employees AS e
+INNER JOIN day19_departments AS d
+    ON e.department_id = d.department_id;
+
+
+
+Result: Rahul and Neha appear with IT; Amit and Rohit with HR; Priya with Sales; Vikas with Finance.
+
+Why? INNER JOIN returns matching rows only. Karan has no matching department, so he is excluded.
+
+Q2. Show every employee and their department name, including employees without a department.
+
+SELECT
+    e.name,
+    d.department_name
+FROM day19_employees AS e
+LEFT JOIN day19_departments AS d
+    ON e.department_id = d.department_id;
+
+    Result: All seven employees appear. Karan’s department_name is NULL.
+
+Why? Employees are on the left, so the LEFT JOIN keeps them all.
+
+Q3. Show every department and its employees, including departments without employees.
+
+SELECT
+    d.department_name,
+    e.name
+FROM day19_departments AS d
+LEFT JOIN day19_employees AS e
+    ON d.department_id = e.department_id;
+
+    Result: Marketing appears with NULL for the employee name.
+
+Why? Departments are now on the left, so all departments are kept.
+
+Q4. Find employees who have no matching department.
+
+SELECT
+    e.name,
+    e.department_id
+FROM day19_employees AS e
+LEFT JOIN day19_departments AS d
+    ON e.department_id = d.department_id
+WHERE d.department_id IS NULL;
+
+Result: Karan, with a NULL department ID.
+
+This also finds an employee with a non-NULL department ID that does not match any department. If the question means only an unassigned department ID, use WHERE e.department_id IS NULL instead.
+
+Q5. Find departments that have no employees.
+
+SELECT d.department_name
+FROM day19_departments AS d
+LEFT JOIN day19_employees AS e
+    ON d.department_id = e.department_id
+WHERE e.emp_id IS NULL;
+
+Result: Marketing.
+
+The employee ID is NULL in the joined result because no employee matched Marketing.
+
+Q6. Show employee names and department names. Display No Department when there is no match.
+
+SELECT
+    e.name,
+    COALESCE(d.department_name, 'No Department') AS department
+FROM day19_employees AS e
+LEFT JOIN day19_departments AS d
+    ON e.department_id = d.department_id;
+
+    Result: Karan appears with No Department.
+
+COALESCE() changes the displayed result; it does not change the stored table.
+
+Q7. Show employees who work in IT.
+
+SELECT
+    e.name,
+    d.department_name
+FROM day19_employees AS e
+INNER JOIN day19_departments AS d
+    ON e.department_id = d.department_id
+WHERE d.department_name = 'IT';
+
+Result: Rahul and Neha.
+
+Q8. Show employees who earn more than ₹50,000, including employees without a department.
+
+SELECT
+    e.name,
+    e.salary,
+    d.department_name
+FROM day19_employees AS e
+LEFT JOIN day19_departments AS d
+    ON e.department_id = d.department_id
+WHERE e.salary > 50000;
+
+Result: Neha, Vikas, Rohit, and Karan. Karan’s department name is NULL.
+
+The filter uses the employee table, so an employee does not need a matching department to pass it.
+
+Q9. Count employees in every department, including departments with zero employees.
+
+SELECT
+    d.department_id,
+    d.department_name,
+    COUNT(e.emp_id) AS total_employees
+FROM day19_departments AS d
+LEFT JOIN day19_employees AS e
+    ON d.department_id = e.department_id
+GROUP BY d.department_id, d.department_name;
+
+Result:
+
+Department	Employees
+IT	2
+HR	2
+Sales	1
+Finance	1
+Marketing	0
+We group by the department ID as well as its name so that two different departments with the same name are not accidentally combined.
+
+Q10. Find departments with more than one employee.
+
+SELECT
+    d.department_id,
+    d.department_name,
+    COUNT(e.emp_id) AS total_employees
+FROM day19_departments AS d
+LEFT JOIN day19_employees AS e
+    ON d.department_id = e.department_id
+GROUP BY d.department_id, d.department_name
+HAVING COUNT(e.emp_id) > 1;
+
+Result: IT and HR, with 2 employees each.
+
+HAVING filters the groups after the counts are calculated.
+
+Q11. Show the average salary for every department, including empty departments.
+
+SELECT
+    d.department_id,
+    d.department_name,
+    AVG(e.salary) AS average_salary
+FROM day19_departments AS d
+LEFT JOIN day19_employees AS e
+    ON d.department_id = e.department_id
+GROUP BY d.department_id, d.department_name;
+
+Result: IT: 60000; HR: 50000; Sales: 40000; Finance: 90000; Marketing: NULL.
+
+Marketing’s average is NULL because there are no employee salaries to average.
+
+Q12. Show every employee and their manager.
+
+SELECT
+    e.name AS employee,
+    m.name AS manager
+FROM day19_employees AS e
+LEFT JOIN day19_employees AS m
+    ON e.manager_id = m.emp_id;
+
+    Result: Amit and Neha report to Rahul; Priya and Vikas to Amit; Rohit to Neha. Rahul and Karan have NULL managers.
+
+This is a self join: the same table is used once for employees (e) and once for managers (m).
+
+Q13. Count the direct reports of every employee, including employees with none.
+
+
+SELECT
+    m.emp_id,
+    m.name AS manager,
+    COUNT(e.emp_id) AS direct_reports
+FROM day19_employees AS m
+LEFT JOIN day19_employees AS e
+    ON e.manager_id = m.emp_id
+GROUP BY m.emp_id, m.name;
+
+Result: Rahul: 2; Amit: 2; Neha: 1. Priya, Vikas, Rohit, and Karan: 0.
+
+“Direct reports” means employees whose manager_id points directly to that person.
+
+Q14. Use RIGHT JOIN to show all departments and their employees.
+For SQLite 3.39.0 or newer:
+
+SELECT
+    d.department_name,
+    e.name
+FROM day19_employees AS e
+RIGHT JOIN day19_departments AS d
+    ON e.department_id = d.department_id;
+
+    Result: Every department appears, including Marketing with a NULL employee name.
+
+For an older SQLite version, reverse the tables and use the LEFT JOIN from Q3.
+
+Q15. Show matched and unmatched employees and departments.
+For SQLite 3.39.0 or newer:
+
+SELECT
+    e.name,
+    d.department_name
+FROM day19_employees AS e
+FULL OUTER JOIN day19_departments AS d
+    ON e.department_id = d.department_id;
+
+    Result: The six matched employees, Karan with a NULL department, and Marketing with a NULL employee.
+
+For older SQLite versions:
+
+SELECT e.name, d.department_name
+FROM day19_employees AS e
+LEFT JOIN day19_departments AS d
+    ON e.department_id = d.department_id
+
+UNION ALL
+
+SELECT e.name, d.department_name
+FROM day19_departments AS d
+LEFT JOIN day19_employees AS e
+    ON d.department_id = e.department_id
+WHERE e.emp_id IS NULL;
+
+The first query includes all employees and their matches. The second adds only unmatched departments. UNION ALL preserves duplicate result rows; plain UNION could remove legitimate duplicates.
+
+5. Your Question: COUNT(*) or COUNT(e.emp_id)?
+The important issue in Q9 is Marketing has no employees, not that Karan has no department.
+
+After the LEFT JOIN, Marketing still produces a row:
+
+department_name	e.emp_id
+Marketing	NULL
+Now compare:
+
+COUNT(*) counts the joined row, so Marketing gets 1.
+COUNT(e.emp_id) counts non-NULL employee IDs, so Marketing gets 0.
+For IT, there are two joined rows with employee IDs, so both counts return 2.
+
+How do I know which one to use in an interview?
+You do not need to know whether the current data actually contains an empty department. Think about what the question requires:
+
+“Count rows”: COUNT(*) counts rows in the result.
+“Count employees in every department, including empty departments”: use a LEFT JOIN and COUNT(e.emp_id).
+“Count employees in departments that have employees”: an INNER JOIN with COUNT(*) works when each joined row represents one employee.
+Unclear requirement? Ask: “Should departments with no employees appear with a count of zero?”
+Use a column that cannot be NULL for a real employee, such as the primary key. COUNT(e.salary) would miss employees whose salary is NULL.
+
+One more interview detail: If another join creates multiple rows for one employee, either count may be too high. Depending on the question, COUNT(DISTINCT e.emp_id) can count each employee once.
+
+6. Important JOIN Mistake: ON vs WHERE
+Question: Show every department and any employees earning more than ₹50,000.
+
+SELECT
+    d.department_name,
+    e.name,
+    e.salary
+FROM day19_departments AS d
+LEFT JOIN day19_employees AS e
+    ON d.department_id = e.department_id
+    AND e.salary > 50000;
+
+  All departments remain. IT shows Neha; HR shows Rohit; Finance shows Vikas. Sales and Marketing appear with NULL employee details because neither has a matching employee earning more than ₹50,000.
+
+If you put e.salary > 50000 in WHERE instead, the NULL rows are filtered out. Sales and Marketing disappear.
+
+7. Interview Questions With Answers
+Q1. What is a JOIN?
+A JOIN combines related rows from two tables using a condition.
+
+Q2. What is the difference between INNER JOIN and LEFT JOIN?
+INNER JOIN returns only matches. LEFT JOIN also keeps unmatched rows from the left table.
+
+Q3. Why do NULLs appear after a LEFT JOIN?
+When there is no match, the columns from the right table are filled with NULL in the result.
+
+Q4. How do you find departments without employees?
+Start with departments, LEFT JOIN employees, then filter with WHERE e.emp_id IS NULL.
+
+Q5. What is a self join?
+It joins a table to itself, usually with different aliases, such as employee and manager.
+
+Q6. Why use COUNT(e.emp_id) for an empty department?
+It ignores the NULL employee ID in the unmatched joined row, giving a count of zero.
+
+Q7. Does a JOIN change the original tables?
+No. A SELECT with a JOIN returns a result; it does not modify the stored data.
+
+8. Mini Quiz
+Try answering before reading the answers.
+
+You need all employees, even if they have no department. Which table should be on the left of a LEFT JOIN?
+Marketing has no employees. What does COUNT(*) return for its group after a department-to-employee LEFT JOIN?
+What does COUNT(e.emp_id) return for that same group?
+Which JOIN can show both Karan and Marketing?
+Does an INNER JOIN show Karan in the employee-to-department query?
+Answers: 1. Employees. 2. 1. 3. 0. 4. FULL OUTER JOIN. 5. No.
+
+Day 20: Subquery Basics
+Today’s Goal
+You will learn:
+
+What a subquery is
+Subqueries in WHERE
+Subqueries in FROM
+Scalar subqueries
+Practice and interview questions
+1. What Is a Subquery?
+A subquery is a query inside another query.
+
+Think of a question like:
+
+Find employees earning more than the company average salary.
+
+You need two steps:
+
+Find the average salary.
+Find employees earning more than that average.
+A subquery lets you combine those steps.
+
+SELECT name, salary
+FROM day19_employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM day19_employees
+);
+
+Step 1: Inner Query
+
+SELECT AVG(salary)
+FROM day19_employees;
+
+Output:
+
+58571.4285714286
+
+Step 2: Outer Query
+The outer query finds employees whose salary is above that value.
+
+Output:
+
+name	salary
+Neha	70000
+Vikas	90000
+Karan	60000
+2. Subquery in WHERE
+Question: Find employees who work in the IT department.
+
+SELECT name, department_id
+FROM day19_employees
+WHERE department_id = (
+    SELECT department_id
+    FROM day19_departments
+    WHERE department_name = 'IT'
+);
+
+Output:
+
+name	department_id
+Rahul	101
+Neha	101
+The inner query returns 101. The outer query finds employees with that department ID.
+
+3. Scalar Subquery
+A scalar subquery returns one value: one row and one column.
+
+SELECT
+    name,
+    salary,
+    (SELECT MAX(salary) FROM day19_employees) AS highest_salary
+FROM day19_employees
+WHERE name = 'Rahul';
+
+Output:
+
+name	salary	highest_salary
+Rahul	50000	90000
+SQLite note: If a scalar subquery returns no rows, SQLite uses NULL. If it returns multiple rows, SQLite uses the first row; other databases may raise an error. Write scalar subqueries so they return at most one row.
+
+4. Subquery in FROM
+A subquery in FROM acts like a temporary result table.
+
+Question: Show the average salary for each assigned department.
+
+SELECT department_id, average_salary
+FROM (
+    SELECT
+        department_id,
+        AVG(salary) AS average_salary
+    FROM day19_employees
+    WHERE department_id IS NOT NULL
+    GROUP BY department_id
+) AS department_averages
+ORDER BY department_id;
+
+Output:
+
+department_id	average_salary
+101	60000
+102	50000
+103	40000
+104	90000
+Practice Questions
+Q1. Find employees earning the highest salary.
+
+SELECT name, salary
+FROM day19_employees
+WHERE salary = (
+    SELECT MAX(salary)
+    FROM day19_employees
+);
+
+Output: Vikas | 90000
+
+This also returns everyone tied for the highest salary.
+
+Q2. Find employees who work in HR or Sales using a subquery.
+
+SELECT name, department_id
+FROM day19_employees
+WHERE department_id IN (
+    SELECT department_id
+    FROM day19_departments
+    WHERE department_name IN ('HR', 'Sales')
+)
+ORDER BY emp_id;
+
+Output:
+
+name	department_id
+Amit	102
+Priya	103
+Rohit	102
+Interview Questions
+Q1. What is a subquery?
+A query written inside another SQL query.
+
+Q2. What is a scalar subquery?
+A subquery intended to return one value.
+
+Q3. Can a subquery return multiple values?
+Yes. For example, a subquery used with IN can return multiple rows.
+
+Mini Quiz
+A query inside another query is called what?
+Answer: A subquery.
+
+Which operator can compare a value with multiple values returned by a subquery?
+Answer: IN.
+
+Day 21: Correlated Subqueries and EXISTS
+Today’s Goal
+You will learn:
+
+Correlated subqueries
+EXISTS
+NOT EXISTS
+How to find employees with the highest salary in each department
+1. Correlated Subquery
+A correlated subquery refers to a value from the outer query.
+
+Question: Find employees earning more than their own department’s average.
+
+SELECT
+    e.name,
+    e.department_id,
+    e.salary
+FROM day19_employees AS e
+WHERE e.department_id IS NOT NULL
+  AND e.salary > (
+      SELECT AVG(department_employee.salary)
+      FROM day19_employees AS department_employee
+      WHERE department_employee.department_id = e.department_id
+  )
+ORDER BY e.emp_id;
+
+Output:
+
+name	department_id	salary
+Neha	101	70000
+Rohit	102	55000
+How It Works
+For Neha:
+
+Her department is 101.
+IT’s average salary is (50000 + 70000) / 2 = 60000.
+Neha earns 70000, which is greater than 60000.
+The inner query refers to e.department_id from the outer query. That makes it correlated.
+
+Karan is excluded because this question compares employees in assigned departments.
+
+2. Highest Salary in Each Department
+
+SELECT
+    e.name,
+    e.department_id,
+    e.salary
+FROM day19_employees AS e
+WHERE e.department_id IS NOT NULL
+  AND e.salary = (
+      SELECT MAX(department_employee.salary)
+      FROM day19_employees AS department_employee
+      WHERE department_employee.department_id = e.department_id
+  )
+ORDER BY e.department_id;
+
+Output:
+
+name	department_id	salary
+Neha	101	70000
+Rohit	102	55000
+Priya	103	40000
+Vikas	104	90000
+If two employees tie for the highest salary in a department, both appear.
+
+3. EXISTS
+EXISTS checks whether a subquery finds at least one row.
+
+Question: Find departments that have at least one employee.
+
+SELECT d.department_name
+FROM day19_departments AS d
+WHERE EXISTS (
+    SELECT 1
+    FROM day19_employees AS e
+    WHERE e.department_id = d.department_id
+)
+ORDER BY d.department_id;
+
+Output:
+
+IT
+HR
+Sales
+Finance
+
+The 1 in SELECT 1 is simply a value. EXISTS checks whether a row exists, not what value is selected.
+
+4. NOT EXISTS
+Question: Find departments with no employees.
+
+SELECT d.department_name
+FROM day19_departments AS d
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM day19_employees AS e
+    WHERE e.department_id = d.department_id
+);
+
+Output:
+
+Marketing
+
+Important: NOT IN and NULL
+Be careful with:
+
+WHERE department_id NOT IN (
+    SELECT department_id
+    FROM day19_employees
+);
+
+The subquery includes Karan’s NULL department ID. Because of SQL’s NULL comparison rules, this can produce an unexpected empty result. NOT EXISTS is often clearer for finding unmatched records.
+
+Interview Questions
+Q1. What is a correlated subquery?
+A subquery that refers to a value from the outer query.
+
+Q2. What does EXISTS check?
+Whether its subquery returns at least one row.
+
+Q3. What does NOT EXISTS check?
+Whether its subquery returns no rows.
+
+Mini Quiz
+Which department has no employees?
+Answer: Marketing.
+
+For IT, who earns more than the IT average?
+Answer: Neha.
+
+Day 22: CTE Basics
+Today’s Goal
+Learn WITH, understand why CTEs help readability, and practice a single CTE.
+
+1. What Is a CTE?
+CTE means Common Table Expression.
+
+A CTE gives a temporary name to a query result for use within the statement.
+
+WITH cte_name AS (
+    SELECT ...
+)
+SELECT ...
+FROM cte_name;
+
+It does not create a permanent table.
+
+2. Example: Employees Earning More Than ₹50,000
+
+WITH high_earners AS (
+    SELECT name, salary
+    FROM day19_employees
+    WHERE salary > 50000
+)
+SELECT name, salary
+FROM high_earners
+ORDER BY salary DESC;
+
+Output:
+
+name	salary
+Vikas	90000
+Neha	70000
+Karan	60000
+Rohit	55000
+Practice Questions
+Q1. Find departments with more than one employee.
+
+WITH department_counts AS (
+    SELECT
+        department_id,
+        COUNT(*) AS employee_count
+    FROM day19_employees
+    WHERE department_id IS NOT NULL
+    GROUP BY department_id
+)
+SELECT department_id, employee_count
+FROM department_counts
+WHERE employee_count > 1
+ORDER BY department_id;
+
+Output:
+
+department_id	employee_count
+101	2
+102	2
+Q2. Show employees earning more than the company average.
+
+WITH company_average AS (
+    SELECT AVG(salary) AS average_salary
+    FROM day19_employees
+)
+SELECT e.name, e.salary
+FROM day19_employees AS e
+CROSS JOIN company_average AS average
+WHERE e.salary > average.average_salary
+ORDER BY e.salary DESC;
+
+Output:
+
+name	salary
+Vikas	90000
+Neha	70000
+Karan	60000
+CROSS JOIN combines each employee with the one-row average result.
+
+Interview Questions
+Q1. Why use a CTE?
+It can make a multi-step query easier to read and maintain.
+
+Q2. Is a CTE always faster than a subquery?
+No. Performance depends on the database and query plan.
+
+Mini Quiz
+Which keyword starts a CTE?
+Answer: WITH.
+
+Does a CTE permanently create a table?
+Answer: No.
+
+Day 23: Multiple CTEs
+Today’s Goal
+Use multiple CTEs to solve a problem in small steps.
+
+1. Syntax
+
+WITH first_step AS (
+    SELECT ...
+),
+second_step AS (
+    SELECT ...
+    FROM first_step
+)
+SELECT *
+FROM second_step;
+
+The second CTE can use the first one.
+
+Example: Departments With an Average Salary Above ₹55,000
+
+WITH department_averages AS (
+    SELECT
+        department_id,
+        AVG(salary) AS average_salary
+    FROM day19_employees
+    WHERE department_id IS NOT NULL
+    GROUP BY department_id
+),
+high_average_departments AS (
+    SELECT department_id, average_salary
+    FROM department_averages
+    WHERE average_salary > 55000
+)
+SELECT
+    d.department_name,
+    h.average_salary
+FROM high_average_departments AS h
+INNER JOIN day19_departments AS d
+    ON h.department_id = d.department_id
+ORDER BY d.department_id;
+
+Output:
+
+department_name	average_salary
+IT	60000
+Finance	90000
+Step by Step
+department_averages calculates each department’s average.
+high_average_departments keeps averages above 55000.
+The final query gets the department names.
+Practice Question
+Q1. Find departments with at least two employees and show their names.
+
+WITH department_counts AS (
+    SELECT
+        department_id,
+        COUNT(*) AS employee_count
+    FROM day19_employees
+    WHERE department_id IS NOT NULL
+    GROUP BY department_id
+),
+large_departments AS (
+    SELECT department_id, employee_count
+    FROM department_counts
+    WHERE employee_count >= 2
+)
+SELECT d.department_name, large.employee_count
+FROM large_departments AS large
+INNER JOIN day19_departments AS d
+    ON large.department_id = d.department_id
+ORDER BY d.department_id;
+
+Output:
+
+department_name	employee_count
+IT	2
+HR	2
+Interview Question
+Q. Can one CTE refer to another CTE?
+Answer: Yes. A later CTE can refer to an earlier one in the same WITH clause.
+
+Mini Quiz
+Q. How do you separate multiple CTEs?
+Answer: With commas.
+
+Day 24: Recursive CTE
+Today’s Goal
+Understand the basic idea of a recursive CTE and use it for an employee hierarchy.
+
+1. What Does Recursive Mean?
+Recursive means repeating a step using results from the previous step.
+
+For example:
+
+Start with Rahul.
+Find employees who report to Rahul.
+Find employees who report to those employees.
+Continue until no more employees are found.
+A recursive CTE has:
+
+Starting query: where to begin.
+Recursive query: how to find the next level.
+2. Employee Hierarchy
+
+WITH RECURSIVE employee_hierarchy AS (
+    SELECT
+        emp_id,
+        name,
+        manager_id,
+        0 AS level
+    FROM day19_employees
+    WHERE name = 'Rahul'
+
+    UNION ALL
+
+    SELECT
+        employee.emp_id,
+        employee.name,
+        employee.manager_id,
+        hierarchy.level + 1
+    FROM day19_employees AS employee
+    INNER JOIN employee_hierarchy AS hierarchy
+        ON employee.manager_id = hierarchy.emp_id
+)
+SELECT emp_id, name, manager_id, level
+FROM employee_hierarchy
+ORDER BY level, emp_id;
+
+Output:
+
+emp_id	name	manager_id	level
+1	Rahul	NULL	0
+2	Amit	1	1
+3	Neha	1	1
+4	Priya	2	2
+5	Vikas	2	2
+6	Rohit	3	2
+Karan is not included because he is not under Rahul’s hierarchy.
+
+Important: Real hierarchy data can contain cycles, such as A managing B and B managing A. A production recursive query needs a way to prevent cycles or limit depth.
+
+Practice Question
+Q1. Generate numbers from 1 to 5.
+
+WITH RECURSIVE numbers AS (
+    SELECT 1 AS number
+
+    UNION ALL
+
+    SELECT number + 1
+    FROM numbers
+    WHERE number < 5
+)
+SELECT number
+FROM numbers;
+
+Output:
+
+1
+2
+3
+4
+5
+
+The condition number < 5 stops the recursion.
+
+Interview Questions
+Q1. What is a recursive CTE?
+A CTE that repeatedly refers to its own earlier results.
+
+Q2. Where is it useful?
+Hierarchies, organizational charts, category trees, and number sequences.
+
+Mini Quiz
+Q. What happens when the recursive part finds no new rows?
+Answer: The recursion ends.
+
+
+
+
 
 
 
